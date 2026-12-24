@@ -1,5 +1,5 @@
-const CACHE="kernalkrossword-v1.0.0";
-const ASSETS=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
+const CACHE="kernalkrossword-v1.0.1";
+const ASSETS=["./","./index.html","./manifest.json","./icon-192.svg","./icon-512.svg","./apple-touch-icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));
 });
