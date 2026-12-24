@@ -1,6 +1,6 @@
 {
   "background_color": "#0a0c28",
-  "description": "Daily 5x5 mini crossword: Across and Down clues, streaks, timer, plus unlimited practice.",
+  "description": "Daily mini crossword in mixed sizes: 590-puzzle no-repeat cycle, streaks, timer, plus practice.",
   "display": "standalone",
   "icons": [
     {
@@ -15,5 +15,5 @@
   "short_name": "Kernal Krossword",
   "start_url": "./index.html",
   "theme_color": "#0a0c28",
-  "version": "1.2.1"
+  "version": "1.2.2"
 }
