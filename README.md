@@ -1,13 +1,15 @@
 # Kernal Krossword
 
-A PopMash daily word game: guess the hidden 5-letter word in 6 tries.
-One daily word for everyone (deterministic by local date), unlimited practice,
-streaks, stats, shareable emoji result grid, colourblind colours option.
+A PopMash daily mini crossword: a fresh 5x5 grid every day (deterministic by
+local date, Daily #1 = Dec 24, 2026), Across and Down clues, check/reveal
+help, timer, mistakes, streaks, shareable result text, and unlimited practice.
+Puzzles are generated from a hand-curated word/clue bank and every grid in the
+cycle is verified valid (crossings match, every entry clued).
 
-- Live target: https://kernalkrossword.pages.dev/
-- Version: v1.0.0 (footer stamp + sw.js cache `kernalkrossword-v1.0.0`; bump both together)
-- Single-file game in `index.html` (word lists embedded), plus `manifest.json`,
-  `sw.js`, icons and `og-card.png`.
-- Hosting: GitHub repo `kernal-krossword` + Cloudflare Pages project `kernalkrossword`,
-  production branch `main`, no build command, output directory `/`.
+- Live: https://kernalkrossword.pages.dev/
+- Version: v1.1.0 (footer stamp + sw.js cache `kernalkrossword-v1.1.0`; bump both together)
+- Single-file game in `index.html` (puzzle set embedded), plus `manifest.json`,
+  `sw.js`, SVG icons and `og-card.svg`.
+- Hosting: GitHub repo `kernal-krossword` + Cloudflare Pages project
+  `kernalkrossword`, production branch `main`, no build command, output `/`.
 - Analytics: invisible GoatCounter snippet + `?src=` first-touch source tagging.

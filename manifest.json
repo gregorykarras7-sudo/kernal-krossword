@@ -1,6 +1,6 @@
 {
   "background_color": "#0a0c28",
-  "description": "Daily 5-letter word game: guess the hidden word in 6 tries, plus unlimited practice.",
+  "description": "Daily 5x5 mini crossword: Across and Down clues, streaks, timer, plus unlimited practice.",
   "display": "standalone",
   "icons": [
     {
