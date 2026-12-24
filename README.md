@@ -7,7 +7,7 @@ Puzzles are generated from a hand-curated word/clue bank and every grid in the
 cycle is verified valid (crossings match, every entry clued).
 
 - Live: https://kernalkrossword.pages.dev/
-- Version: v1.1.7 (footer stamp + sw.js cache `kernalkrossword-v1.1.7`; bump both together)
+- Version: v1.1.8 (footer stamp + sw.js cache `kernalkrossword-v1.1.8`; bump both together)
 - Single-file game in `index.html` (puzzle set embedded), plus `manifest.json`,
   `sw.js`, SVG icons and `og-card.svg`.
 - Hosting: GitHub repo `kernal-krossword` + Cloudflare Pages project

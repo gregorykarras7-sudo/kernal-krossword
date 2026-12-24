@@ -2,14 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kernal Krossword — Daily Mini Crossword</title>
-<meta name="description" content="A fresh 5x5 mini crossword every day, popcorn-style. Across and Down clues, streaks, timer and unlimited practice. Free, no download, no sign-up.">
+<meta name="description" content="A fresh mini crossword every day in mixed sizes, popcorn-style. Across and Down clues, streaks, timer and no-repeat practice. Free, no download, no sign-up.">
 <meta property="og:type" content="website"><meta property="og:title" content="Kernal Krossword — Daily Mini Crossword">
-<meta property="og:description" content="Pop today's mini crossword: a fresh 5x5 grid every day, plus unlimited practice.">
+<meta property="og:description" content="Pop today's mini crossword: mixed grid sizes, a huge no-repeat cycle, plus practice.">
 <meta property="og:url" content="https://kernalkrossword.pages.dev/"><meta property="og:image" content="https://kernalkrossword.pages.dev/og-card.svg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kernal Krossword mini crossword grid">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kernal Krossword — Daily Mini Crossword">
-<meta name="twitter:description" content="A fresh 5x5 mini crossword every day. Free in your browser."><meta name="twitter:image" content="https://kernalkrossword.pages.dev/og-card.svg">
+<meta name="twitter:description" content="A fresh mixed-size mini crossword every day. Free in your browser."><meta name="twitter:image" content="https://kernalkrossword.pages.dev/og-card.svg">
 <meta name="theme-color" content="#0a0c28">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon-192.svg"><link rel="apple-touch-icon" href="apple-touch-icon.svg">
 <script>window.__installPrompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__installPrompt=e;});</script>
@@ -36,8 +36,9 @@ footer{text-align:center;color:#6f7bb8;font-weight:600;margin-top:22px}footer a{
 .statGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
 .statGrid div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px}.statGrid b{font-size:26px;display:block}
 /* crossword */
-#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:min(380px,92vw);margin:12px auto}
-.cell{position:relative;aspect-ratio:1;border-radius:9px;background:#f8f7ef;color:#14173d;display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(22px,7vw,32px);cursor:pointer;user-select:none;border:2px solid transparent}
+#grid{display:grid;grid-template-columns:repeat(var(--cols,5),1fr);gap:4px;width:min(430px,94vw);margin:12px auto}
+select{width:100%;font:inherit;font-weight:700;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#14173d;color:var(--text);margin:6px 0}
+.cell{position:relative;aspect-ratio:1;border-radius:9px;background:#f8f7ef;color:#14173d;display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-weight:900;font-size:var(--cellfont,clamp(22px,7vw,32px));cursor:pointer;user-select:none;border:2px solid transparent}
 .cell.black{background:#14173d;cursor:default;border-color:rgba(255,255,255,.14)}
 .cell .num{position:absolute;top:2px;left:5px;font-family:Rajdhani,sans-serif;font-size:12px;font-weight:700;color:#6b6f8f}
 .cell.inword{background:#cdeffd}
@@ -78,12 +79,13 @@ footer{text-align:center;color:#6f7bb8;font-weight:600;margin-top:22px}footer a{
 
 <section id="home">
 <header><img class="logo" src="icon-512.svg" alt="Kernal Krossword logo"><h1>KERNAL KROSSWORD</h1>
-<p class="tag">🍿 A mini crossword a day. Pop every clue!</p></header>
+<p class="tag">🍿 A mini crossword a day — mixed sizes. Pop every clue!</p></header>
 <div class="card"><h2 style="margin-top:0">📅 Daily Mini Crossword</h2>
 <p class="small" id="dailyInfo"></p>
 <button id="dailyBtn" class="gold">▶ Play Today's Crossword</button>
-<button id="practiceBtn" class="pink">🎲 Practice — unlimited puzzles</button>
-<p class="small">Practice doesn't affect your streak.</p></div>
+<label class="small" for="practiceSize">Practice size</label><select id="practiceSize" aria-label="Practice puzzle size"><option value="mix">🎲 Mix of sizes</option><option value="4x4">4×4 Quick Pop</option><option value="5x5">5×5 Classic Mini</option><option value="rect">Rectangles</option><option value="6x6">6×6 Big Pop</option><option value="7x7">7×7 Mega Pop</option></select>
+<button id="practiceBtn" class="pink">🎲 Practice — no repeats</button>
+<p class="small">Practice cycles through the whole set before repeating and doesn't affect your streak.</p></div>
 <div class="card"><h3 style="margin-top:0">🏆 Your streak</h3><div id="homeStats"></div></div>
 <div class="footer">
 <button data-panel="how">📖 How to play</button><button data-panel="stats">🏆 Stats</button>
@@ -95,7 +97,7 @@ footer{text-align:center;color:#6f7bb8;font-weight:600;margin-top:22px}footer a{
 <p>👆 <b>Tap a square</b> to select it — the current word lights up. <b>Tap it again</b> to switch between Across and Down. Tap any clue below the grid to jump to that word.</p>
 <p>⌨️ Type with the on-screen keyboard or your real keyboard. Letters advance automatically; arrow keys move around, Backspace erases.</p>
 <p>✅ Stuck? Use <b>Check</b> to see if a letter, word or the whole puzzle is right (mistakes get a red slash), or <b>Reveal</b> to give one away — revealed puzzles count as assisted.</p>
-<p>📅 A new Daily mini arrives at midnight your time, the same puzzle for everyone. Finish it to grow your streak, then share your time without spoilers!</p></div>
+<p>📅 A new Daily mini arrives at midnight your time, the same puzzle for everyone. Sizes mix through the cycle — 4×4, 5×5, rectangles, 6×6 and 7×7 — with no repeat until the whole set has run. Finish it to grow your streak, then share your time without spoilers!</p></div>
 <div class="card hidden" id="panel-stats"><h3>🏆 Stats</h3><div id="statsBody"></div>
 <button id="resetStats" class="ghost">Reset stats</button></div>
 <div class="card hidden" id="panel-settings"><h3>⚙️ Settings</h3>
@@ -105,9 +107,9 @@ footer{text-align:center;color:#6f7bb8;font-weight:600;margin-top:22px}footer a{
 
 <section id="game" class="hidden">
 <div class="row" style="align-items:center">
-<button id="backHome" class="ghost" style="flex:0 0 auto;width:auto">⌂ Home</button>
 <div style="text-align:center"><b id="gameTitle" style="font-family:Orbitron">Kernal Krossword</b><div class="small" id="gameMeta"></div></div>
 <button id="howBtn" class="ghost" style="flex:0 0 auto;width:auto" aria-label="How to play">?</button></div>
+<button id="backHome" class="ghost" style="width:100%;margin:8px 0">🚪 Exit to Main Menu</button>
 <div id="grid" aria-label="Crossword grid"></div>
 <div id="clueBar"><button id="cluePrev" aria-label="Previous clue">‹</button><div id="clueText"></div><button id="clueNext" aria-label="Next clue">›</button></div>
 <p class="small" id="gameMsg" style="text-align:center;min-height:24px"></p>
@@ -121,20 +123,40 @@ footer{text-align:center;color:#6f7bb8;font-weight:600;margin-top:22px}footer a{
 <div class="card"><div class="clueCols"><div><h4>ACROSS</h4><div id="cluesAcross"></div></div><div><h4>DOWN</h4><div id="cluesDown"></div></div></div></div>
 <div id="endBox" class="card hidden" style="text-align:center"></div>
 </section>
-<footer>Kernal Krossword · A <a href="https://popmash.pages.dev/?src=kernalkrossword">PopMash</a> game · Free in your browser<br><span id="footVer">v1.1.7</span></footer>
+<footer>Kernal Krossword · A <a href="https://popmash.pages.dev/?src=kernalkrossword">PopMash</a> game · Free in your browser<br><span id="footVer">v1.1.8</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script id="kk-core">
 "use strict";
-var APP_VERSION="v1.1.7",APP_URL="https://kernalkrossword.pages.dev/";
+var APP_VERSION="v1.1.8",APP_URL="https://kernalkrossword.pages.dev/";
 var PUZZLES=[{"g":["LOT##","AIR##","GLINT","##BEE","##EWE"],"a":[[1,"Large amount"],[4,"What we breathe"],[5,"Flash of light"],[8,"Honey maker"],[9,"Female sheep"]],"d":[[1,"Fall behind"],[2,"Cooking liquid for popcorn"],[3,"Group with shared culture"],[6,"Not old"],[7,"Golf ball stand"]]},{"g":["LEG##","OWL##","GEODE","##AIR","##TEA"],"a":[[1,"Knee-to-ankle limb"],[4,"Night bird that hoots"],[5,"Rock with crystals inside"],[8,"What we breathe"],[9,"Hot drink from leaves"]],"d":[[1,"Cut tree trunk piece"],[2,"Female sheep"],[3,"Smugly celebrate"],[6,"Stop living"],[7,"Long period of history"]]},{"g":["##HUE","#VERY","BINGE","ONCE#","WEE##"],"a":[[1,"Shade of colour"],[4,"Extremely"],[5,"Excessive indulgence"],[6,"One time"],[7,"Very small"]],"d":[[1,"Therefore"],[2,"Strong desire, or encourage"],[3,"Seeing organ"],[4,"Climbing plant"],[5,"Tie in a ribbon knot"]]},{"g":["##TEA","#THAN","TWIST","HINT#","EGG##"],"a":[[1,"Hot drink from leaves"],[4,"Comparison word"],[5,"Turn spirally"],[6,"Helpful clue"],[7,"Breakfast item from a hen"]],"d":[[1,"Object"],[2,"Sunrise direction"],[3,"Tiny picnic pest"],[4,"Small tree branch"],[5,"Most common English word"]]},{"g":["##TOT","##APE","VISTA","ACT##","TEE##"],"a":[[1,"Small child"],[4,"Chimp or gorilla"],[5,"Scenic view"],[7,"Part of a play"],[8,"Golf ball stand"]],"d":[[1,"Flavour sense"],[2,"Choose"],[3,"Hot drink from leaves"],[5,"Large tub for liquids"],[6,"Frozen water"]]},{"g":["ACE##","RAMP#","TRAIN","#TILE","##LET"],"a":[[1,"Top playing card"],[4,"Sloped surface"],[6,"Rail vehicle"],[8,"Ceramic floor square"],[9,"Allow"]],"d":[[1,"Painting or sculpture"],[2,"Shopping trolley"],[3,"Electronic message"],[5,"Heap"],[7,"Tennis court divider"]]},{"g":["TAR##","AGO##","DEUCE","##TOW","##EYE"],"a":[[1,"Black road material"],[4,"In the past"],[5,"Tennis tied score, or two card"],[8,"Pull a car behind"],[9,"Seeing organ"]],"d":[[1,"Small amount"],[2,"Years since birth"],[3,"Way to travel"],[6,"Shyly playful"],[7,"Female sheep"]]},{"g":["THE##","EARN#","ARROW","#MOVE","##RAT"],"a":[[1,"Most common English word"],[4,"Get paid for work"],[6,"Bow projectile"],[8,"Change position"],[9,"Rodent with a long tail"]],"d":[[1,"Hot drink from leaves"],[2,"Damage or injury"],[3,"Mistake"],[5,"Exploding star"],[7,"Covered in water"]]},{"g":["AGE##","WAX##","ELITE","##SOW","##TOE"],"a":[[1,"Years since birth"],[4,"Candle material"],[5,"Best of a group"],[8,"Plant seeds"],[9,"Foot digit"]],"d":[[1,"Wonder and amazement"],[2,"Informal word for a woman"],[3,"Be real"],[6,"Also, or excessively"],[7,"Female sheep"]]},{"g":["##ELM","#TRUE","YEARN","ELSE#","ALE##"],"a":[[1,"Shade tree"],[4,"Correct, not false"],[5,"Long for"],[6,"Other than that"],[7,"Type of beer"]],"d":[[1,"Rub out pencil marks"],[2,"Attract with bait"],[3,"Adult males"],[4,"Inform"],[5,"Vote in favour"]]},{"g":["ORE##","NEXT#","ENTER","#TRAY","##ALE"],"a":[[1,"Rock containing metal"],[4,"Following in order"],[6,"Come in"],[8,"Flat carrying plate"],[9,"Type of beer"]],"d":[[1,"First number"],[2,"Pay for housing monthly"],[3,"Background actor"],[5,"Blue-green colour"],[7,"Bread grain"]]},{"g":["##SAT","##PIE","FLARE","OAR##","EWE##"],"a":[[1,"Took a seat"],[4,"Baked fruit dessert"],[5,"Bright signal light"],[7,"Boat rowing paddle"],[8,"Female sheep"]],"d":[[1,"Extra"],[2,"What we breathe"],[3,"Golf ball stand"],[5,"Enemy"],[6,"Rule made by government"]]},{"g":["##CAT","##AIR","CANDY","AGO##","BEE##"],"a":[[1,"House pet that purrs"],[4,"What we breathe"],[5,"Sweet treat at the concession stand"],[7,"In the past"],[8,"Honey maker"]],"d":[[1,"Open paddling boat"],[2,"Help given"],[3,"Attempt"],[5,"Taxi"],[6,"Years since birth"]]},{"g":["##DIE","##ALE","GRILL","AIR##","SPY##"],"a":[[1,"Stop living"],[4,"Type of beer"],[5,"Cook over open flame"],[7,"What we breathe"],[8,"Secret agent"]],"d":[[1,"Milk products section"],[2,"Sick"],[3,"Slippery snake-like fish"],[5,"Fuel for a car"],[6,"Tear apart"]]},{"g":["RUT##","ASH##","WEIRD","##NOR","##KEY"],"a":[[1,"Groove in a road"],[4,"What remains after fire"],[5,"Strange"],[8,"Neither partner word"],[9,"It opens a lock"]],"d":[[1,"Uncooked"],[2,"Put to work"],[3,"Use your brain"],[6,"Fish eggs"],[7,"Not wet"]]},{"g":["OAT##","FIR##","FRESH","##APE","##TAN"],"a":[[1,"Grain in porridge"],[4,"Christmas tree type"],[5,"Newly made, like a hot batch"],[8,"Chimp or gorilla"],[9,"Light brown colour"]],"d":[[1,"Not on"],[2,"What we breathe"],[3,"Special snack"],[6,"Place for massages"],[7,"Female chicken"]]},{"g":["##SEE","#THAW","AROSE","WARY#","EYE##"],"a":[[1,"Watch a film"],[4,"Melt ice"],[5,"Got up"],[6,"Cautious"],[7,"Seeing organ"]],"d":[[1,"Edge of a lake or sea"],[2,"Not difficult"],[3,"Female sheep"],[4,"Flat carrying plate"],[5,"Wonder and amazement"]]},{"g":["##SAT","#STIR","STUDY","PANE#","ART##"],"a":[[1,"Took a seat"],[4,"Mix with a spoon"],[5,"Learn for a test"],[6,"Window glass sheet"],[7,"Painting or sculpture"]],"d":[[1,"Dangerous film feat"],[2,"Helper"],[3,"Attempt"],[4,"Film celebrity, or night sky light"],[5,"Place for massages"]]},{"g":["TOE##","HUB##","ERODE","##NOR","##YEA"],"a":[[1,"Foot digit"],[4,"Centre of a wheel"],[5,"Wear away gradually"],[8,"Neither partner word"],[9,"Vote in favour"]],"d":[[1,"Most common English word"],[2,"Belonging to us"],[3,"Dark wood"],[6,"Female deer"],[7,"Long period of history"]]},{"g":["SEA##","PEW##","ALONE","##KEY","##EWE"],"a":[[1,"Large body of salt water"],[4,"Church bench"],[5,"By oneself"],[8,"It opens a lock"],[9,"Female sheep"]],"d":[[1,"Place for massages"],[2,"Slippery snake-like fish"],[3,"Woke up"],[6,"Not old"],[7,"Seeing organ"]]},{"g":["##WET","#DIVE","WIDEN","IRON#","NEW##"],"a":[[1,"Covered in water"],[4,"Jump headfirst into water"],[5,"Make broader"],[6,"Metal for pressing clothes"],[7,"Not old"]],"d":[[1,"Woman whose spouse died"],[2,"Flat or divisible by two"],[3,"Number after nine"],[4,"Terrible"],[5,"Come first in a game"]]},{"g":["TEA##","HEN##","ELITE","##MOW","##EYE"],"a":[[1,"Hot drink from leaves"],[4,"Female chicken"],[5,"Best of a group"],[8,"Cut the lawn"],[9,"Seeing organ"]],"d":[[1,"Most common English word"],[2,"Slippery snake-like fish"],[3,"Japanese animation"],[6,"Child's plaything"],[7,"Female sheep"]]},{"g":["NOT##","IRON#","BATON","#LAVA","##LAP"],"a":[[1,"Word of denial"],[4,"Metal for pressing clothes"],[6,"Conductor stick"],[8,"Molten rock from a volcano"],[9,"One circuit of a track"]],"d":[[1,"Pen point"],[2,"Spoken, or mouth-related"],[3,"Complete sum"],[5,"Exploding star"],[7,"Short sleep"]]},{"g":["##TON","##RUE","SMART","PAD##","ATE##"],"a":[[1,"2,000 pounds"],[4,"Regret deeply"],[5,"Clever"],[7,"Writing paper stack"],[8,"Had a meal"]],"d":[[1,"Buy and sell"],[2,"Belonging to us"],[3,"Tennis court divider"],[5,"Place for massages"],[6,"Floor covering by a door"]]},{"g":["RAY##","ALE##","GLARE","##SOY","##TEE"],"a":[[1,"Beam of sunlight"],[4,"Type of beer"],[5,"Stare angrily, or harsh light"],[8,"Bean used in sauce"],[9,"Golf ball stand"]],"d":[[1,"Old cloth for cleaning"],[2,"Every single one"],[3,"Bread rising agent"],[6,"Fish eggs"],[7,"Seeing organ"]]},{"g":["ACE##","RAMP#","TRAIN","#DINE","##LET"],"a":[[1,"Top playing card"],[4,"Sloped surface"],[6,"Rail vehicle"],[8,"Eat dinner"],[9,"Allow"]],"d":[[1,"Painting or sculpture"],[2,"Birthday greeting"],[3,"Electronic message"],[5,"Evergreen tree"],[7,"Tennis court divider"]]},{"g":["RUT##","ASH##","GEODE","##SAW","##EYE"],"a":[[1,"Groove in a road"],[4,"What remains after fire"],[5,"Rock with crystals inside"],[8,"Tool for cutting wood"],[9,"Seeing organ"]],"d":[[1,"Old cloth for cleaning"],[2,"Put to work"],[3,"The ones over there"],[6,"24 hours"],[7,"Female sheep"]]},{"g":["PUT##","ASH##","WEIRD","##NOR","##KEY"],"a":[[1,"Place something down"],[4,"What remains after fire"],[5,"Strange"],[8,"Neither partner word"],[9,"It opens a lock"]],"d":[[1,"Dog's foot"],[2,"Put to work"],[3,"Use your brain"],[6,"Fish eggs"],[7,"Not wet"]]},{"g":["##SEA","##CAT","WROTE","OAR##","EYE##"],"a":[[1,"Large body of salt water"],[4,"House pet that purrs"],[5,"Put words on paper, past form"],[7,"Boat rowing paddle"],[8,"Seeing organ"]],"d":[[1,"Points in a game"],[2,"Have a snack"],[3,"Had a meal"],[5,"Great sorrow"],[6,"Beam of sunlight"]]},{"g":["##PEA","##RAP","ELITE","LID##","FEE##"],"a":[[1,"Small green vegetable"],[4,"Knock sharply, or music genre"],[5,"Best of a group"],[7,"Top of a popcorn tub"],[8,"Charge for a service"]],"d":[[1,"Satisfaction in achievement"],[2,"Have a snack"],[3,"Chimp or gorilla"],[5,"Santa's helper"],[6,"Tell an untruth"]]},{"g":["BIT##","ATOM#","DEPOT","#MALE","##ZEN"],"a":[[1,"Small piece"],[4,"Tiny unit of matter"],[6,"Bus or train station"],[8,"Boy or man"],[9,"Calm meditation school"]],"d":[[1,"Not good"],[2,"Single thing on a list"],[3,"Yellow gem"],[5,"Burrowing animal, or skin spot"],[7,"Number after nine"]]},{"g":["##ROT","#GONE","TRUCE","WINE#","ODD##"],"a":[[1,"Decay"],[4,"No longer here"],[5,"Agreement to stop fighting"],[6,"Grape alcoholic drink"],[7,"Strange or uneven"]],"d":[[1,"Circular"],[2,"One time"],[3,"Golf ball stand"],[4,"Pattern of lines"],[5,"Number after one"]]},{"g":["##YEA","#TEAL","ERASE","AIRY#","TON##"],"a":[[1,"Vote in favour"],[4,"Blue-green colour"],[5,"Rub out pencil marks"],[6,"Light and breezy"],[7,"2,000 pounds"]],"d":[[1,"Long for"],[2,"Not difficult"],[3,"Type of beer"],[4,"Group of three"],[5,"Have a snack"]]},{"g":["##SAT","#MALE","DELTA","ONTO#","GUY##"],"a":[[1,"Took a seat"],[4,"Boy or man"],[5,"River mouth land"],[6,"On top of"],[7,"Informal word for a man"]],"d":[[1,"Tasting of sodium chloride, like popcorn"],[2,"Low female singing voice"],[3,"Hot drink from leaves"],[4,"Restaurant food list"],[5,"Pet that barks"]]},{"g":["##LOT","##EWE","PLANE","AIR##","DEN##"],"a":[[1,"Large amount"],[4,"Female sheep"],[5,"Aircraft"],[7,"What we breathe"],[8,"Bear's lair"]],"d":[[1,"Gain knowledge"],[2,"Possess"],[3,"Golf ball stand"],[5,"Writing paper stack"],[6,"Tell an untruth"]]},{"g":["##RUT","#TONE","TRAIN","REST#","YET##"],"a":[[1,"Groove in a road"],[4,"Sound quality"],[5,"Rail vehicle"],[6,"Relax, or remainder"],[7,"Up to now"]],"d":[[1,"Cook in an oven slowly"],[2,"Single item or measure"],[3,"Number after nine"],[4,"Plant with trunk and branches"],[5,"Attempt"]]},{"g":["NET##","ODOR#","WIDOW","#TAPE","##YET"],"a":[[1,"Tennis court divider"],[4,"Smell"],[6,"Woman whose spouse died"],[8,"Sticky strip, or record"],[9,"Up to now"]],"d":[[1,"At this moment"],[2,"Revise a film"],[3,"This day"],[5,"Thick cord"],[7,"Covered in water"]]},{"g":["RAT##","ALE##","GLASS","##CUT","##HEY"],"a":[[1,"Rodent with a long tail"],[4,"Type of beer"],[5,"Drinking vessel, or window material"],[8,"Slice with scissors"],[9,"Friendly greeting"]],"d":[[1,"Old cloth for cleaning"],[2,"Every single one"],[3,"Instruct students"],[6,"Take to court"],[7,"Pig pen"]]},{"g":["##SEE","##NEW","WHOLE","OAR##","EYE##"],"a":[[1,"Watch a film"],[4,"Not old"],[5,"Complete"],[7,"Boat rowing paddle"],[8,"Seeing organ"]],"d":[[1,"Breathe noisily asleep"],[2,"Slippery snake-like fish"],[3,"Female sheep"],[5,"Great sorrow"],[6,"Dried grass for horses"]]},{"g":["SET##","HEW##","ELITE","##SOW","##TOE"],"a":[[1,"Film location"],[4,"Chop"],[5,"Best of a group"],[8,"Plant seeds"],[9,"Foot digit"]],"d":[[1,"Female pronoun"],[2,"Slippery snake-like fish"],[3,"Turn spirally"],[6,"Also, or excessively"],[7,"Female sheep"]]},{"g":["##PIE","#LADY","AISLE","GATE#","ERA##"],"a":[[1,"Baked fruit dessert"],[4,"Polite word for a woman"],[5,"Cinema walkway between seats"],[6,"Fence opening"],[7,"Long period of history"]],"d":[[1,"Noodles with sauce"],[2,"Not working"],[3,"Seeing organ"],[4,"Person who tells untruths"],[5,"Years since birth"]]},{"g":["TAR##","AGO##","BEAST","##SEA","##TEN"],"a":[[1,"Black road material"],[4,"In the past"],[5,"Wild animal"],[8,"Large body of salt water"],[9,"Number after nine"]],"d":[[1,"Bill at a restaurant"],[2,"Years since birth"],[3,"Cook in an oven slowly"],[6,"Watch a film"],[7,"Light brown colour"]]},{"g":["##WEE","##ORE","CORAL","AIR##","PLY##"],"a":[[1,"Very small"],[4,"Rock containing metal"],[5,"Sea skeleton material"],[7,"What we breathe"],[8,"Layer of wood or tissue"]],"d":[[1,"Be anxious"],[2,"Long period of history"],[3,"Slippery snake-like fish"],[5,"Baseball hat"],[6,"Cooking liquid for popcorn"]]},{"g":["LIT##","ATOM#","DEPOT","#MADE","##ZEN"],"a":[[1,"Turned on a lamp"],[4,"Tiny unit of matter"],[6,"Bus or train station"],[8,"Created"],[9,"Calm meditation school"]],"d":[[1,"Young boy"],[2,"Single thing on a list"],[3,"Yellow gem"],[5,"Method or fashion"],[7,"Number after nine"]]},{"g":["ONE##","RENT#","EXTRA","#TEAL","##RYE"],"a":[[1,"First number"],[4,"Pay for housing monthly"],[6,"Background actor"],[8,"Blue-green colour"],[9,"Bread grain"]],"d":[[1,"Rock containing metal"],[2,"Following in order"],[3,"Come in"],[5,"Flat carrying plate"],[7,"Type of beer"]]},{"g":["##SIR","##TOO","ROUND","INN##","PET##"],"a":[[1,"Polite title for a man"],[4,"Also, or excessively"],[5,"Circular"],[7,"Small hotel"],[8,"Dog or house animal"]],"d":[[1,"Dangerous film feat"],[2,"Charged particle"],[3,"Fishing pole"],[5,"Tear apart"],[6,"First number"]]},{"g":["NAB##","ILL##","PEARL","##DIE","##EGG"],"a":[[1,"Catch a thief"],[4,"Sick"],[5,"Oyster gem"],[8,"Stop living"],[9,"Breakfast item from a hen"]],"d":[[1,"Small bite"],[2,"Type of beer"],[3,"Knife edge"],[6,"Truck or equipment setup"],[7,"Knee-to-ankle limb"]]},{"g":["##FEE","#FLAW","ARISE","RENT#","MET##"],"a":[[1,"Charge for a service"],[4,"Imperfection"],[5,"Get up"],[6,"Pay for housing monthly"],[7,"Came face to face"]],"d":[[1,"Stone that makes sparks"],[2,"Sunrise direction"],[3,"Female sheep"],[4,"No cost"],[5,"Shoulder to wrist"]]},{"g":["##VET","##AGE","GAUGE","ILL##","GET##"],"a":[[1,"Animal doctor"],[4,"Years since birth"],[5,"Measure, or measuring instrument"],[7,"Sick"],[8,"Obtain"]],"d":[[1,"Arched ceiling, or jump over"],[2,"Breakfast item from a hen"],[3,"Golf ball stand"],[5,"Musical performance"],[6,"Type of beer"]]},{"g":["##TOE","##HUE","TWIRL","OAR##","ODD##"],"a":[[1,"Foot digit"],[4,"Shade of colour"],[5,"Spin around"],[7,"Boat rowing paddle"],[8,"Strange or uneven"]],"d":[[1,"After second"],[2,"Belonging to us"],[3,"Slippery snake-like fish"],[5,"Also, or excessively"],[6,"Bundle of cash or paper"]]},{"g":["##ROT","##ALE","ASIDE","DIN##","DRY##"],"a":[[1,"Decay"],[4,"Type of beer"],[5,"To one side"],[7,"Noise"],[8,"Not wet"]],"d":[[1,"Wet with showers"],[2,"Not young"],[3,"Golf ball stand"],[5,"Put numbers together"],[6,"Polite title for a man"]]},{"g":["##MEN","#DODO","FRUIT","EAST#","EWE##"],"a":[[1,"Adult males"],[4,"Extinct bird"],[5,"Apple or banana, say"],[6,"Sunrise direction"],[7,"Female sheep"]],"d":[[1,"Small rodent, or computer pointer"],[2,"Revise a film"],[3,"Word of denial"],[4,"Sketch with a pencil"],[5,"Charge for a service"]]},{"g":["##BEE","##LAY","ROUTE","INN##","MET##"],"a":[[1,"Honey maker"],[4,"Put down gently"],[5,"Way to travel"],[7,"Small hotel"],[8,"Came face to face"]],"d":[[1,"Not sharp"],[2,"Have a snack"],[3,"Seeing organ"],[5,"Edge of a cup"],[6,"First number"]]},{"g":["TEE##","ARM##","PAPER","##TWO","##YEW"],"a":[[1,"Golf ball stand"],[4,"Shoulder to wrist"],[5,"Sheets for writing"],[8,"Number after one"],[9,"Evergreen tree"]],"d":[[1,"Faucet or gentle knock"],[2,"Long period of history"],[3,"Containing nothing"],[6,"Female sheep"],[7,"Line of cinema seats"]]},{"g":["##ICE","##VAN","SWORD","OAR##","PRY##"],"a":[[1,"Frozen water"],[4,"Vehicle bigger than a car"],[5,"Blade weapon"],[7,"Boat rowing paddle"],[8,"Force open"]],"d":[[1,"Elephant tusk material"],[2,"Automobile"],[3,"Final part of a film"],[5,"Soak up liquid"],[6,"Armed conflict"]]},{"g":["##ATE","#SMUG","YOUNG","EASE#","APE##"],"a":[[1,"Had a meal"],[4,"Self-satisfied"],[5,"Not old"],[6,"Freedom from difficulty"],[7,"Chimp or gorilla"]],"d":[[1,"Entertain"],[2,"Melody"],[3,"Breakfast item from a hen"],[4,"Washing bar"],[5,"Vote in favour"]]},{"g":["##TEA","#SWAN","WAIST","ELSE#","BET##"],"a":[[1,"Hot drink from leaves"],[4,"Graceful white water bird"],[5,"Middle of body"],[6,"Other than that"],[7,"Wager money"]],"d":[[1,"Turn spirally"],[2,"Freedom from difficulty"],[3,"Tiny picnic pest"],[4,"Discount event at a store"],[5,"Spider's trap"]]},{"g":["TOT##","AWE##","GLASS","##CUT","##HEY"],"a":[[1,"Small child"],[4,"Wonder and amazement"],[5,"Drinking vessel, or window material"],[8,"Slice with scissors"],[9,"Friendly greeting"]],"d":[[1,"Label on clothing"],[2,"Night bird that hoots"],[3,"Instruct students"],[6,"Take to court"],[7,"Pig pen"]]},{"g":["##WEE","#THAN","WEIRD","HELL#","ONE##"],"a":[[1,"Very small"],[4,"Comparison word"],[5,"Strange"],[6,"Place of torment in some beliefs"],[7,"First number"]],"d":[[1,"During the time"],[2,"British nobleman"],[3,"Final part of a film"],[4,"13-to-19-year-old"],[5,"Question word for a person"]]},{"g":["##VET","##AGE","GAUGE","ALL##","SET##"],"a":[[1,"Animal doctor"],[4,"Years since birth"],[5,"Measure, or measuring instrument"],[7,"Every single one"],[8,"Film location"]],"d":[[1,"Arched ceiling, or jump over"],[2,"Breakfast item from a hen"],[3,"Golf ball stand"],[5,"Fuel for a car"],[6,"Type of beer"]]},{"g":["##SEE","##HAY","WROTE","OUR##","WEE##"],"a":[[1,"Watch a film"],[4,"Dried grass for horses"],[5,"Put words on paper, past form"],[7,"Belonging to us"],[8,"Very small"]],"d":[[1,"Edge of a lake or sea"],[2,"Have a snack"],[3,"Seeing organ"],[5,"Expression of amazement"],[6,"Regret deeply"]]},{"g":["##SIT","#FADE","FELON","ORAL#","END##"],"a":[[1,"Take a cinema seat"],[4,"Gradually disappear"],[5,"Serious criminal"],[6,"Spoken, or mouth-related"],[7,"Final part of a film"]],"d":[[1,"Bowl of greens"],[2,"Famous admired person"],[3,"Number after nine"],[4,"Leafy shade plant"],[5,"Enemy"]]},{"g":["SEW##","ORE##","DAISY","##RUE","##DEW"],"a":[[1,"Stitch with needle and thread"],[4,"Rock containing metal"],[5,"White and yellow flower"],[8,"Regret deeply"],[9,"Morning moisture on grass"]],"d":[[1,"Grass turf"],[2,"Long period of history"],[3,"Strange"],[6,"Take to court"],[7,"Evergreen tree"]]},{"g":["##ATE","#GLEN","BLOND","AUNT#","TEE##"],"a":[[1,"Had a meal"],[4,"Narrow valley"],[5,"Fair-haired"],[6,"Parent's sister"],[7,"Golf ball stand"]],"d":[[1,"By oneself"],[2,"Camping shelter"],[3,"Final part of a film"],[4,"Sticky adhesive"],[5,"Baseball club"]]},{"g":["SOP##","PAIL#","ATLAS","#HONE","##TEA"],"a":[[1,"Soak up liquid"],[4,"Bucket"],[6,"Book of maps"],[8,"Sharpen a blade"],[9,"Hot drink from leaves"]],"d":[[1,"Place for massages"],[2,"Solemn promise"],[3,"Plane flyer"],[5,"Narrow road"],[7,"Large body of salt water"]]},{"g":["SEA##","ARM##","GAUNT","##SEE","##EWE"],"a":[[1,"Large body of salt water"],[4,"Shoulder to wrist"],[5,"Thin and haggard"],[8,"Watch a film"],[9,"Female sheep"]],"d":[[1,"Droop in the middle"],[2,"Long period of history"],[3,"Entertain"],[6,"Not old"],[7,"Golf ball stand"]]},{"g":["##LIE","##ACE","HOTEL","ART##","TEE##"],"a":[[1,"Tell an untruth"],[4,"Top playing card"],[5,"Place for travellers"],[7,"Painting or sculpture"],[8,"Golf ball stand"]],"d":[[1,"Milky coffee drink"],[2,"Frozen water"],[3,"Slippery snake-like fish"],[5,"Head covering"],[6,"Rock containing metal"]]},{"g":["SLY##","PIE##","ADAPT","##SEE","##TAN"],"a":[[1,"Sneakily clever"],[4,"Baked fruit dessert"],[5,"Adjust to new conditions"],[8,"Watch a film"],[9,"Light brown colour"]],"d":[[1,"Place for massages"],[2,"Top of a popcorn tub"],[3,"Bread rising agent"],[6,"Small green vegetable"],[7,"Number after nine"]]},{"g":["ATE##","WAR##","EBONY","##DOE","##ERA"],"a":[[1,"Had a meal"],[4,"Armed conflict"],[5,"Dark wood"],[8,"Female deer"],[9,"Long period of history"]],"d":[[1,"Wonder and amazement"],[2,"Bill at a restaurant"],[3,"Wear away gradually"],[6,"Neither partner word"],[7,"Vote in favour"]]},{"g":["NOT##","IRON#","BATON","#LATE","##LET"],"a":[[1,"Word of denial"],[4,"Metal for pressing clothes"],[6,"Conductor stick"],[8,"After the expected time"],[9,"Allow"]],"d":[[1,"Pen point"],[2,"Spoken, or mouth-related"],[3,"Complete sum"],[5,"Musical tone, or short message"],[7,"Tennis court divider"]]},{"g":["##VET","##AGE","GAUGE","ALL##","GET##"],"a":[[1,"Animal doctor"],[4,"Years since birth"],[5,"Measure, or measuring instrument"],[7,"Every single one"],[8,"Obtain"]],"d":[[1,"Arched ceiling, or jump over"],[2,"Breakfast item from a hen"],[3,"Golf ball stand"],[5,"Joke or prank"],[6,"Type of beer"]]},{"g":["##LOT","##ERA","RAMEN","AGO##","TEN##"],"a":[[1,"Large amount"],[4,"Long period of history"],[5,"Japanese noodle soup"],[7,"In the past"],[8,"Number after nine"]],"d":[[1,"Sour yellow citrus"],[2,"Rock containing metal"],[3,"Light brown colour"],[5,"Rodent with a long tail"],[6,"Years since birth"]]},{"g":["##SET","##TEA","WOULD","INN##","NET##"],"a":[[1,"Film location"],[4,"Hot drink from leaves"],[5,"Past form of will"],[7,"Small hotel"],[8,"Tennis court divider"]],"d":[[1,"Dangerous film feat"],[2,"Slippery snake-like fish"],[3,"Small amount"],[5,"Come first in a game"],[6,"First number"]]},{"g":["PET##","EARL#","GROAN","#NOTE","##PEW"],"a":[[1,"Dog or house animal"],[4,"British nobleman"],[6,"Low sound of pain"],[8,"Musical tone, or short message"],[9,"Church bench"]],"d":[[1,"Wooden pin"],[2,"Get paid for work"],[3,"Group of soldiers"],[5,"After the expected time"],[7,"Not old"]]},{"g":["##LET","#CODE","BADGE","URGE#","SEE##"],"a":[[1,"Allow"],[4,"Secret system of symbols"],[5,"Police shield emblem"],[6,"Strong desire, or encourage"],[7,"Watch a film"]],"d":[[1,"Ski house or meeting hall"],[2,"Outer border"],[3,"Golf ball stand"],[4,"Look after"],[5,"Large road vehicle for many riders"]]},{"g":["##FEE","##JAY","WROTE","OUR##","END##"],"a":[[1,"Charge for a service"],[4,"Blue bird"],[5,"Put words on paper, past form"],[7,"Belonging to us"],[8,"Final part of a film"]],"d":[[1,"Narrow sea inlet between cliffs"],[2,"Have a snack"],[3,"Seeing organ"],[5,"Great sorrow"],[6,"Move fast on foot"]]},{"g":["OAT##","DIRE#","ERODE","#YOGA","##PET"],"a":[[1,"Grain in porridge"],[4,"Terrible"],[6,"Wear away gradually"],[8,"Stretching exercise practice"],[9,"Dog or house animal"]],"d":[[1,"Poem of praise"],[2,"Light and breezy"],[3,"Group of soldiers"],[5,"Outer border"],[7,"Have a snack"]]},{"g":["##PIE","##ACE","EASEL","WIT##","ERA##"],"a":[[1,"Baked fruit dessert"],[4,"Top playing card"],[5,"Artist stand for a canvas"],[7,"Quick clever humour"],[8,"Long period of history"]],"d":[[1,"Noodles with sauce"],[2,"Frozen water"],[3,"Slippery snake-like fish"],[5,"Female sheep"],[6,"What we breathe"]]},{"g":["ROE##","AIR##","GLUEY","##PRO","##TAN"],"a":[[1,"Fish eggs"],[4,"What we breathe"],[5,"Sticky"],[8,"Expert or favouring side"],[9,"Light brown colour"]],"d":[[1,"Old cloth for cleaning"],[2,"Cooking liquid for popcorn"],[3,"Burst out, like a volcano"],[6,"Long period of history"],[7,"Over there, old-fashioned"]]},{"g":["##EYE","#TEEN","WORLD","HAIL#","ODE##"],"a":[[1,"Seeing organ"],[4,"13-to-19-year-old"],[5,"Earth"],[6,"Ice pellets from clouds"],[7,"Poem of praise"]],"d":[[1,"Spooky and strange"],[2,"Shout loudly"],[3,"Final part of a film"],[4,"Warty frog relative"],[5,"Question word for a person"]]},{"g":["EAT##","GIRL#","GROAN","#YOKE","##PET"],"a":[[1,"Have a snack"],[4,"Young female"],[6,"Low sound of pain"],[8,"Ox harness"],[9,"Dog or house animal"]],"d":[[1,"Breakfast item from a hen"],[2,"Light and breezy"],[3,"Group of soldiers"],[5,"Inland body of water"],[7,"Tennis court divider"]]},{"g":["SAY##","EWE##","WEAVE","##RIG","##NAG"],"a":[[1,"Speak aloud"],[4,"Female sheep"],[5,"Make fabric on a loom"],[8,"Truck or equipment setup"],[9,"Pester repeatedly"]],"d":[[1,"Stitch with needle and thread"],[2,"Wonder and amazement"],[3,"Long for"],[6,"By way of"],[7,"Breakfast item from a hen"]]},{"g":["RIP##","ACE##","WEAVE","##RIG","##LAG"],"a":[[1,"Tear apart"],[4,"Top playing card"],[5,"Make fabric on a loom"],[8,"Truck or equipment setup"],[9,"Fall behind"]],"d":[[1,"Uncooked"],[2,"Frozen water"],[3,"Oyster gem"],[6,"By way of"],[7,"Breakfast item from a hen"]]},{"g":["##SET","##PAR","DEITY","OWL##","EEL##"],"a":[[1,"Film location"],[4,"Golf course standard score"],[5,"God or goddess"],[7,"Night bird that hoots"],[8,"Slippery snake-like fish"]],"d":[[1,"Knock liquid over"],[2,"Have a snack"],[3,"Attempt"],[5,"Female deer"],[6,"Female sheep"]]},{"g":["##ROE","##AWE","SPILL","PEN##","YAY##"],"a":[[1,"Fish eggs"],[4,"Wonder and amazement"],[5,"Knock liquid over"],[7,"Writing tool with ink"],[8,"Cheer of delight"]],"d":[[1,"Wet with showers"],[2,"Night bird that hoots"],[3,"Slippery snake-like fish"],[5,"Secret agent"],[6,"Small green vegetable"]]},{"g":["EVE##","WAX##","ENTRY","##RUE","##ANT"],"a":[[1,"Night before a holiday"],[4,"Candle material"],[5,"Way in, or contest submission"],[8,"Regret deeply"],[9,"Tiny picnic pest"]],"d":[[1,"Female sheep"],[2,"Vehicle bigger than a car"],[3,"Background actor"],[6,"Move fast on foot"],[7,"Up to now"]]},{"g":["##TIN","##ACE","UPSET","SAT##","EYE##"],"a":[[1,"Metal can material"],[4,"Top playing card"],[5,"Unhappy, or knock over"],[7,"Took a seat"],[8,"Seeing organ"]],"d":[[1,"Flavour sense"],[2,"Frozen water"],[3,"Tennis court divider"],[5,"Put to work"],[6,"Give money for work"]]},{"g":["AWE##","SOME#","KOALA","#DISC","##LET"],"a":[[1,"Wonder and amazement"],[4,"Certain amount"],[6,"Australian tree marsupial"],[8,"Flat round object"],[9,"Allow"]],"d":[[1,"Pose a question"],[2,"Tree material"],[3,"Electronic message"],[5,"Other than that"],[7,"Part of a play"]]},{"g":["##PEN","##AWE","ASSET","LIT##","ERA##"],"a":[[1,"Writing tool with ink"],[4,"Wonder and amazement"],[5,"Valuable thing owned"],[7,"Turned on a lamp"],[8,"Long period of history"]],"d":[[1,"Noodles with sauce"],[2,"Female sheep"],[3,"Tennis court divider"],[5,"Type of beer"],[6,"Polite title for a man"]]},{"g":["##TAN","##AGO","UPSET","SAT##","EYE##"],"a":[[1,"Light brown colour"],[4,"In the past"],[5,"Unhappy, or knock over"],[7,"Took a seat"],[8,"Seeing organ"]],"d":[[1,"Flavour sense"],[2,"Years since birth"],[3,"Word of denial"],[5,"Put to work"],[6,"Give money for work"]]},{"g":["VET##","ODOR#","WIDOW","#TAPE","##YET"],"a":[[1,"Animal doctor"],[4,"Smell"],[6,"Woman whose spouse died"],[8,"Sticky strip, or record"],[9,"Up to now"]],"d":[[1,"Solemn promise"],[2,"Revise a film"],[3,"This day"],[5,"Thick cord"],[7,"Covered in water"]]},{"g":["##BEE","#SEAL","ALARM","GIRL#","ODD##"],"a":[[1,"Honey maker"],[4,"Sea mammal, or close tightly"],[5,"Wake-up bell"],[6,"Young female"],[7,"Strange or uneven"]],"d":[[1,"Facial hair"],[2,"British nobleman"],[3,"Shade tree"],[4,"Moved smoothly over surface"],[5,"In the past"]]},{"g":["##ALE","##DOE","GROWL","OUR##","TEE##"],"a":[[1,"Type of beer"],[4,"Female deer"],[5,"Low angry animal sound"],[7,"Belonging to us"],[8,"Golf ball stand"]],"d":[[1,"Love deeply"],[2,"Not high"],[3,"Slippery snake-like fish"],[5,"Received"],[6,"Regret deeply"]]},{"g":["##ROE","#LIME","GAVEL","OVEN#","TAR##"],"a":[[1,"Fish eggs"],[4,"Green citrus fruit"],[5,"Judge hammer"],[6,"Baking appliance"],[7,"Black road material"]],"d":[[1,"Flowing water to the sea"],[2,"Sign of future events"],[3,"Slippery snake-like fish"],[4,"Molten rock from a volcano"],[5,"Received"]]},{"g":["ONE##","REST#","BASIL","#TAME","##YET"],"a":[[1,"First number"],[4,"Relax, or remainder"],[6,"Herb for pesto"],[8,"Not wild"],[9,"Up to now"]],"d":[[1,"Round sphere"],[2,"Tidy"],[3,"Short school composition"],[5,"Clock measurement"],[7,"Allow"]]},{"g":["LIT##","ALE##","GLASS","##CUT","##HEY"],"a":[[1,"Turned on a lamp"],[4,"Type of beer"],[5,"Drinking vessel, or window material"],[8,"Slice with scissors"],[9,"Friendly greeting"]],"d":[[1,"Fall behind"],[2,"Sick"],[3,"Instruct students"],[6,"Take to court"],[7,"Pig pen"]]},{"g":["LET##","EARL#","GROAN","#NOTE","##PET"],"a":[[1,"Allow"],[4,"British nobleman"],[6,"Low sound of pain"],[8,"Musical tone, or short message"],[9,"Dog or house animal"]],"d":[[1,"Knee-to-ankle limb"],[2,"Get paid for work"],[3,"Group of soldiers"],[5,"After the expected time"],[7,"Tennis court divider"]]},{"g":["##SOY","##PRO","ALIEN","GAL##","OWL##"],"a":[[1,"Bean used in sauce"],[4,"Expert or favouring side"],[5,"Visitor from space"],[7,"Informal word for a woman"],[8,"Night bird that hoots"]],"d":[[1,"Knock liquid over"],[2,"Rock containing metal"],[3,"Over there, old-fashioned"],[5,"In the past"],[6,"Rule made by government"]]},{"g":["LOT##","AIR##","BLAST","##DOE","##EYE"],"a":[[1,"Large amount"],[4,"What we breathe"],[5,"Explosion"],[8,"Female deer"],[9,"Seeing organ"]],"d":[[1,"Science room"],[2,"Cooking liquid for popcorn"],[3,"Buy and sell"],[6,"Bean used in sauce"],[7,"Golf ball stand"]]},{"g":["##BET","##AGO","BAGGY","EWE##","EEL##"],"a":[[1,"Wager money"],[4,"In the past"],[5,"Loose-fitting"],[7,"Female sheep"],[8,"Slippery snake-like fish"]],"d":[[1,"Ring-shaped bread"],[2,"Breakfast item from a hen"],[3,"Child's plaything"],[5,"Honey maker"],[6,"Wonder and amazement"]]},{"g":["##TOT","##HUE","WRITE","OUR##","END##"],"a":[[1,"Small child"],[4,"Shade of colour"],[5,"Put words on paper"],[7,"Belonging to us"],[8,"Final part of a film"]],"d":[[1,"After second"],[2,"Not in"],[3,"Golf ball stand"],[5,"Great sorrow"],[6,"Move fast on foot"]]},{"g":["##TIN","##ROE","BLUNT","AIM##","YEP##"],"a":[[1,"Metal can material"],[4,"Fish eggs"],[5,"Not sharp"],[7,"Point at a target"],[8,"Informal yes"]],"d":[[1,"Winning card suit"],[2,"Charged particle"],[3,"Tennis court divider"],[5,"Sheltered part of a sea"],[6,"Tell an untruth"]]},{"g":["TOE##","ARM##","DEPTH","##TEA","##YET"],"a":[[1,"Foot digit"],[4,"Shoulder to wrist"],[5,"How deep something is"],[8,"Hot drink from leaves"],[9,"Up to now"]],"d":[[1,"Small amount"],[2,"Rock containing metal"],[3,"Containing nothing"],[6,"Golf ball stand"],[7,"Head covering"]]},{"g":["##EVE","#EVEN","SPEND","PINT#","ACT##"],"a":[[1,"Night before a holiday"],[4,"Flat or divisible by two"],[5,"Use money"],[6,"Liquid measure"],[7,"Part of a play"]],"d":[[1,"Happening or contest"],[2,"Air opening"],[3,"Final part of a film"],[4,"Grand film"],[5,"Place for massages"]]},{"g":["LET##","ODOR#","WIDOW","#TALE","##YET"],"a":[[1,"Allow"],[4,"Smell"],[6,"Woman whose spouse died"],[8,"Story"],[9,"Up to now"]],"d":[[1,"Not high"],[2,"Revise a film"],[3,"This day"],[5,"Actor's part in a film"],[7,"Covered in water"]]},{"g":["SHE##","PEA##","ANGLE","##LAW","##EYE"],"a":[[1,"Female pronoun"],[4,"Small green vegetable"],[5,"Corner measurement"],[8,"Rule made by government"],[9,"Seeing organ"]],"d":[[1,"Place for massages"],[2,"Female chicken"],[3,"Large bird of prey"],[6,"Put down gently"],[7,"Female sheep"]]},{"g":["POT##","UPON#","BATON","#LATE","##LET"],"a":[[1,"Cooking vessel"],[4,"On top of"],[6,"Conductor stick"],[8,"After the expected time"],[9,"Allow"]],"d":[[1,"British tavern"],[2,"Milky gemstone"],[3,"Complete sum"],[5,"Musical tone, or short message"],[7,"Tennis court divider"]]},{"g":["ELF##","LOAD#","MOTEL","#TALE","##LIT"],"a":[[1,"Santa's helper"],[4,"Heavy burden"],[6,"Roadside lodging"],[8,"Story"],[9,"Turned on a lamp"]],"d":[[1,"Shade tree"],[2,"Stolen goods"],[3,"Causing death"],[5,"Sandwich shop"],[7,"Allow"]]},{"g":["LIE##","ALL##","BLISS","##TOO","##END"],"a":[[1,"Tell an untruth"],[4,"Every single one"],[5,"Perfect happiness"],[8,"Also, or excessively"],[9,"Final part of a film"]],"d":[[1,"Science room"],[2,"Sick"],[3,"Best of a group"],[6,"Male child"],[7,"Grass turf"]]},{"g":["SOD##","ERA##","ABUSE","##NEW","##TEE"],"a":[[1,"Grass turf"],[4,"Long period of history"],[5,"Mistreat"],[8,"Not old"],[9,"Golf ball stand"]],"d":[[1,"Large body of salt water"],[2,"Round sphere"],[3,"Intimidate"],[6,"Watch a film"],[7,"Female sheep"]]},{"g":["##DIE","#TINY","FORTE","AUTO#","TRY##"],"a":[[1,"Stop living"],[4,"Very small"],[5,"Strong point"],[6,"Car, informally"],[7,"Attempt"]],"d":[[1,"Unclean"],[2,"Toward the inside"],[3,"Seeing organ"],[4,"Guided trip"],[5,"Grease in food"]]},{"g":["##WET","##ALE","ANIME","GAS##","OPT##"],"a":[[1,"Covered in water"],[4,"Type of beer"],[5,"Japanese animation"],[7,"Fuel for a car"],[8,"Choose"]],"d":[[1,"Middle of body"],[2,"Shade tree"],[3,"Golf ball stand"],[5,"In the past"],[6,"Short sleep"]]},{"g":["##ALL","##LIE","ADOPT","RUN##","TEE##"],"a":[[1,"Every single one"],[4,"Tell an untruth"],[5,"Take in a child or pet"],[7,"Move fast on foot"],[8,"Golf ball stand"]],"d":[[1,"By oneself"],[2,"Mouth edge"],[3,"Allow"],[5,"Painting or sculpture"],[6,"Expected to arrive"]]},{"g":["##TON","##RUE","HEART","ARC##","YAK##"],"a":[[1,"2,000 pounds"],[4,"Regret deeply"],[5,"Organ pumping blood"],[7,"Curved line"],[8,"Shaggy mountain ox"]],"d":[[1,"Path or race course"],[2,"Belonging to us"],[3,"Tennis court divider"],[5,"Dried grass for horses"],[6,"Long period of history"]]},{"g":["NOT##","AIR##","PLANE","##COY","##EWE"],"a":[[1,"Word of denial"],[4,"What we breathe"],[5,"Aircraft"],[8,"Shyly playful"],[9,"Female sheep"]],"d":[[1,"Short sleep"],[2,"Cooking liquid for popcorn"],[3,"Follow clues"],[6,"At this moment"],[7,"Seeing organ"]]},{"g":["SIT##","ALE##","GLASS","##CUP","##HEY"],"a":[[1,"Take a cinema seat"],[4,"Type of beer"],[5,"Drinking vessel, or window material"],[8,"Mug for coffee"],[9,"Friendly greeting"]],"d":[[1,"Droop in the middle"],[2,"Sick"],[3,"Instruct students"],[6,"Take to court"],[7,"Secret agent"]]},{"g":["SHE##","AIRY#","TROOP","#EDGE","##EAT"],"a":[[1,"Female pronoun"],[4,"Light and breezy"],[6,"Group of soldiers"],[8,"Outer border"],[9,"Have a snack"]],"d":[[1,"Took a seat"],[2,"Employ someone"],[3,"Wear away gradually"],[5,"Stretching exercise practice"],[7,"Dog or house animal"]]},{"g":["##ALE","##COY","GAUGE","ACT##","SEE##"],"a":[[1,"Type of beer"],[4,"Shyly playful"],[5,"Measure, or measuring instrument"],[7,"Part of a play"],[8,"Watch a film"]],"d":[[1,"Sharp or severe"],[2,"Cut tree trunk piece"],[3,"Seeing organ"],[5,"Fuel for a car"],[6,"Top playing card"]]},{"g":["LEG##","OWN##","WEAVE","##RIG","##LAG"],"a":[[1,"Knee-to-ankle limb"],[4,"Possess"],[5,"Make fabric on a loom"],[8,"Truck or equipment setup"],[9,"Fall behind"]],"d":[[1,"Not high"],[2,"Female sheep"],[3,"Twisted knot in wood"],[6,"By way of"],[7,"Breakfast item from a hen"]]},{"g":["##RAT","##ONE","FLUTE","EAT##","EWE##"],"a":[[1,"Rodent with a long tail"],[4,"First number"],[5,"Wind instrument held sideways"],[7,"Have a snack"],[8,"Female sheep"]],"d":[[1,"Way to travel"],[2,"Tiny picnic pest"],[3,"Golf ball stand"],[5,"Charge for a service"],[6,"Rule made by government"]]}];
 /* Each puzzle: {g:["ABCDE",...] rows, '#'=black, a:[[num,"clue"],...], d:[[num,"clue"],...]} */
 var EPOCH=Date.UTC(2026,11,24);
 function dayIndex(d){d=d||new Date();var local=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((local-EPOCH)/86400000);}
 function dailyNumber(d){return dayIndex(d)+1;}
-function puzzleForDay(di){var n=PUZZLES.length;return ((di%n)+n)%n;}
+function sizeOf(p){return p.g.length+'×'+p.g[0].length;}
+function seededRand(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+var DAILY_ORDER=(function(){
+  /* Day 0 stays the original Daily #1. The rest is a fixed shuffled cycle,
+     interleaved by size so grids vary day to day and nothing repeats
+     until every puzzle in the set has been the Daily once. */
+  var rand=seededRand(20261224),groups={},order=[0];
+  for(var i=1;i<PUZZLES.length;i++){var k=sizeOf(PUZZLES[i]);(groups[k]=groups[k]||[]).push(i);}
+  Object.keys(groups).forEach(function(k){var a=groups[k];
+    for(var j=a.length-1;j>0;j--){var t=Math.floor(rand()*(j+1)),tmp=a[j];a[j]=a[t];a[t]=tmp;}});
+  var keys=Object.keys(groups),total=PUZZLES.length-1,placed=0,lastKey=sizeOf(PUZZLES[0]);
+  while(placed<total){
+    var best=null,bestScore=-1;
+    keys.forEach(function(k){var left=groups[k].length;if(!left)return;
+      var score=left/(total-placed)+rand()*0.35-(k===lastKey?0.55:0);
+      if(score>bestScore){bestScore=score;best=k;}});
+    order.push(groups[best].pop());lastKey=best;placed++;
+  }
+  return order;
+})();
+function puzzleForDay(di){var n=DAILY_ORDER.length;return DAILY_ORDER[((di%n)+n)%n];}
 function entriesOf(p){
   var g=p.g,rows=g.length,cols=g[0].length,nums={},n=0,across=[],down=[];
   function isB(r,c){return r<0||c<0||r>=rows||c>=cols||g[r][c]==='#';}
@@ -162,17 +184,19 @@ function isComplete(p,user){
     if(user[r][c]!==p.g[r][c])return false;}
   return true;
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={PUZZLES:PUZZLES,entriesOf:entriesOf,checkCells:checkCells,isComplete:isComplete,dayIndex:dayIndex,dailyNumber:dailyNumber,puzzleForDay:puzzleForDay};}
+if(typeof module!=="undefined"&&module.exports){module.exports={PUZZLES:PUZZLES,DAILY_ORDER:DAILY_ORDER,sizeOf:sizeOf,entriesOf:entriesOf,checkCells:checkCells,isComplete:isComplete,dayIndex:dayIndex,dailyNumber:dailyNumber,puzzleForDay:puzzleForDay};}
 </script>
 <script>
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var LS='kernalkrossword_xword_v1';
-var store={prefs:{sound:true,scope:'word'},stats:{played:0,won:0,streak:0,bestStreak:0,lastWinDay:null,bestTime:null},daily:null,practice:null,session:null};
+var store={prefs:{sound:true,scope:'word'},stats:{played:0,won:0,streak:0,bestStreak:0,lastWinDay:null,bestTime:null},daily:null,practice:null,session:null,practiceBags:{},lastPractice:null,practiceSize:'mix'};
 try{var raw=localStorage.getItem(LS);if(raw){var parsed=JSON.parse(raw);for(var k in parsed)store[k]=parsed[k];}}catch(e){}
 if(!store.prefs)store.prefs={sound:true,scope:'word'};
 if(['letter','word','puzzle'].indexOf(store.prefs.scope)<0)store.prefs.scope='word';
+if(!store.practiceBags||typeof store.practiceBags!=='object')store.practiceBags={};
+if(['mix','4x4','5x5','rect','6x6','7x7'].indexOf(store.practiceSize)<0)store.practiceSize='mix';
 function save(){try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}}
 var AC=null;
 function beep(f,dur,type,delay){if(!store.prefs.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(dur||.09));o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+(dur||.09));}catch(e){}}
@@ -191,12 +215,35 @@ function fmtTime(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'
 var G=null; /* {mode,idx,puzzle,entries,user,revealed,wrong,sel:[r,c],dir,scope,mistakes,assisted,elapsed,startedAt,done,day} */
 var timerInt=null;
 function blankUser(p){return p.g.map(function(row){return row.split('').map(function(ch){return ch==='#'?'#':'';});});}
+function practicePool(filter){
+  var out=[];
+  for(var i=0;i<PUZZLES.length;i++){var r=PUZZLES[i].g.length,c=PUZZLES[i].g[0].length;
+    if(filter==='mix'||(filter==='rect'&&r!==c)||(filter===r+'x'+c))out.push(i);}
+  return out;
+}
+function nextPracticeIdx(){
+  var filter=store.practiceSize||'mix',pool=practicePool(filter);
+  if(!pool.length){filter='mix';pool=practicePool(filter);}
+  var bag=store.practiceBags[filter];
+  if(!Array.isArray(bag))bag=[];
+  bag=bag.filter(function(i){return pool.indexOf(i)>=0;});
+  if(!bag.length){
+    bag=pool.slice();
+    for(var j=bag.length-1;j>0;j--){var t=Math.floor(Math.random()*(j+1)),tmp=bag[j];bag[j]=bag[t];bag[t]=tmp;}
+    /* don't restart the bag with the puzzle just played, or today's Daily */
+    var avoid=[store.lastPractice,puzzleForDay(dayIndex())];
+    if(bag.length>1&&avoid.indexOf(bag[bag.length-1])>=0){var x=bag.pop();bag.unshift(x);}
+  }
+  var idx=bag.pop();
+  store.practiceBags[filter]=bag;store.lastPractice=idx;save();
+  return idx;
+}
 function startGame(mode,idx,restore){
   var p=PUZZLES[idx];
   G={mode:mode,idx:idx,puzzle:p,entries:entriesOf(p),user:blankUser(p),revealed:{},wrong:{},
      sel:null,dir:'A',scope:store.prefs.scope,mistakes:0,assisted:false,elapsed:0,startedAt:Date.now(),done:false,
      day:mode==='daily'?dayIndex():null};
-  if(restore){
+  if(restore&&restore.user&&restore.user.length===p.g.length&&restore.user[0]&&restore.user[0].length===p.g[0].length){
     G.user=restore.user;G.revealed=restore.revealed||{};G.wrong=restore.wrong||{};
     G.mistakes=restore.mistakes||0;G.assisted=!!restore.assisted;G.elapsed=restore.elapsed||0;
     G.done=!!restore.done;G.sel=restore.sel||null;G.dir=restore.dir||'A';
@@ -233,16 +280,19 @@ function entryDone(e){return e.cells.every(function(rc){return G.user[rc[0]][rc[
 function renderMeta(){
   var title=G.mode==='daily'?('Daily #'+(G.day+1)):'Practice';
   $('gameTitle').textContent='🍿 '+title;
-  $('gameMeta').textContent='⏱ '+fmtTime(currentElapsed())+' · ❌ '+G.mistakes+(G.assisted?' · 👀 assisted':'');
+  $('gameMeta').textContent=sizeOf(G.puzzle)+' · ⏱ '+fmtTime(currentElapsed())+' · ❌ '+G.mistakes+(G.assisted?' · 👀 assisted':'');
 }
 function renderAll(){renderMeta();renderGrid();renderClueBar();renderClueLists();renderScope();}
 function renderGrid(){
   var grid=$('grid');grid.innerHTML='';
+  var rows=G.puzzle.g.length,cols=G.puzzle.g[0].length;
+  grid.style.setProperty('--cols',cols);
+  grid.style.setProperty('--cellfont',cols>=7?'clamp(17px,5.2vw,26px)':cols===6?'clamp(19px,6vw,29px)':'clamp(22px,7vw,32px)');
   var cur=curEntry(),cross=entryAt(G.sel[0],G.sel[1],G.dir==='A'?'D':'A');
   var inCur={},inCross={};
   if(cur)cur.cells.forEach(function(rc){inCur[rc[0]+','+rc[1]]=1;});
   if(cross)cross.cells.forEach(function(rc){inCross[rc[0]+','+rc[1]]=1;});
-  for(var r=0;r<5;r++)for(var c=0;c<5;c++){
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
     (function(r,c){
       var cell=document.createElement('div');
       if(G.puzzle.g[r][c]==='#'){cell.className='cell black';grid.appendChild(cell);return;}
@@ -298,7 +348,7 @@ function tapCell(r,c){
 }
 function moveSel(dr,dc){
   var r=G.sel[0]+dr,c=G.sel[1]+dc;
-  while(r>=0&&r<5&&c>=0&&c<5){
+  while(r>=0&&r<G.puzzle.g.length&&c>=0&&c<G.puzzle.g[0].length){
     if(G.puzzle.g[r][c]!=='#'){G.sel=[r,c];return true;}
     r+=dr;c+=dc;
   }
@@ -332,7 +382,7 @@ function typeLetter(ch){
     sfx('word');toast('🍿 '+after.num+(after.dir==='A'?' Across':' Down')+' — popped it!');
     advance();renderAll();
     document.querySelectorAll('#grid .cell').forEach(function(el,i){
-      var rr=Math.floor(i/5),cc=i%5;
+      var rr=Math.floor(i/G.puzzle.g[0].length),cc=i%G.puzzle.g[0].length;
       if(after.cells.some(function(rc){return rc[0]===rr&&rc[1]===cc;}))el.classList.add('worddone');});
   }else{advance();renderAll();}
   persist();maybeComplete();
@@ -353,7 +403,7 @@ function scopeCells(){
   if(G.scope==='letter')return[G.sel.slice()];
   if(G.scope==='word'){var e=curEntry();return e?e.cells:[];}
   var cells=[];
-  for(var r=0;r<5;r++)for(var c=0;c<5;c++)if(G.puzzle.g[r][c]!=='#')cells.push([r,c]);
+  for(var r=0;r<G.puzzle.g.length;r++)for(var c=0;c<G.puzzle.g[0].length;c++)if(G.puzzle.g[r][c]!=='#')cells.push([r,c]);
   return cells;
 }
 function doCheck(){
@@ -400,9 +450,9 @@ function maybeComplete(){
       st.lastWinDay=G.day;
       if(!st.bestTime||G.elapsed<st.bestTime)st.bestTime=Math.floor(G.elapsed);
     }
-    shareText='🍿 Kernal Krossword Daily #'+(G.day+1)+' — popped in '+fmtTime(G.elapsed)+'! ❌ '+G.mistakes+(G.assisted?' 👀 assisted':'')+'\nPlay free: '+APP_URL;
+    shareText='🍿 Kernal Krossword Daily #'+(G.day+1)+' ('+sizeOf(G.puzzle)+') — popped in '+fmtTime(G.elapsed)+'! ❌ '+G.mistakes+(G.assisted?' 👀 assisted':'')+'\nPlay free: '+APP_URL;
   }else{
-    shareText='🍿 Kernal Krossword practice — popped in '+fmtTime(G.elapsed)+'! ❌ '+G.mistakes+(G.assisted?' 👀 assisted':'')+'\nPlay free: '+APP_URL;
+    shareText='🍿 Kernal Krossword practice ('+sizeOf(G.puzzle)+') — popped in '+fmtTime(G.elapsed)+'! ❌ '+G.mistakes+(G.assisted?' 👀 assisted':'')+'\nPlay free: '+APP_URL;
   }
   var box=$('endBox');box.classList.remove('hidden');
   box.innerHTML='<h3 style="margin:4px 0">🎉 Puzzle popped!</h3><p class="small">Time <b>'+fmtTime(G.elapsed)+'</b> · Mistakes <b>'+G.mistakes+'</b>'+(G.assisted?' · 👀 assisted':' · ⭐ clean solve!')+(G.mode==='daily'?' · 🔥 Streak <b>'+store.stats.streak+'</b>':'')+'</p>'+
@@ -410,7 +460,7 @@ function maybeComplete(){
     (G.mode==='practice'?'<button id="againBtn" class="pink">🎲 Another practice puzzle</button>':'<button id="practiceAfter" class="pink">🎲 Keep popping — practice</button>');
   $('shareResult').addEventListener('click',function(){share(shareText);});
   var again=$('againBtn')||$('practiceAfter');
-  if(again)again.addEventListener('click',function(){startGame('practice',Math.floor(Math.random()*PUZZLES.length));});
+  if(again)again.addEventListener('click',function(){startGame('practice',nextPracticeIdx());});
   renderAll();persist();renderHome();
   box.scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -479,7 +529,7 @@ function renderHome(){
   var di=dayIndex();
   var dailyDone=store.daily&&store.daily.day===di&&store.daily.done;
   var dailyProgress=store.daily&&store.daily.day===di&&!store.daily.done;
-  $('dailyInfo').textContent='Daily #'+(di+1)+' · 5×5 mini · '+(dailyDone?'✅ solved — nice popping! Come back tomorrow, or practice below.':dailyProgress?'▶ in progress — pick up where you left off.':'a fresh grid is ready to pop!');
+  $('dailyInfo').textContent='Daily #'+(di+1)+' · '+sizeOf(PUZZLES[puzzleForDay(di)])+' mini · '+PUZZLES.length+'-puzzle no-repeat cycle · '+(dailyDone?'✅ solved — nice popping! Come back tomorrow, or practice below.':dailyProgress?'▶ in progress — pick up where you left off.':'a fresh grid is ready to pop!');
   $('dailyBtn').textContent=dailyDone?'✅ Daily #'+(di+1)+' solved — view grid':dailyProgress?'▶ Continue today\'s crossword':'▶ Play Today\'s Crossword';
   $('homeStats').innerHTML=statsHTML();
   $('statsBody').innerHTML=statsHTML()+'<p class="small">Dailies played: '+store.stats.played+'</p>';
@@ -488,7 +538,7 @@ function renderHome(){
 function showSheet(html){$('sheetBody').innerHTML=html;$('sheet').classList.remove('hidden');}
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').classList.add('hidden');});
 function init(){
-  $('footVer').textContent=APP_VERSION;renderHome();
+  $('footVer').textContent=APP_VERSION;$('practiceSize').value=store.practiceSize;renderHome();
   document.querySelectorAll('[data-panel]').forEach(function(b){
     b.addEventListener('click',function(){
       var id='panel-'+b.dataset.panel,el=$(id),was=el.classList.contains('hidden');
@@ -498,15 +548,17 @@ function init(){
     });
   });
   $('dailyBtn').addEventListener('click',function(){
-    var di=dayIndex();
-    if(store.daily&&store.daily.day===di)startGame('daily',store.daily.idx,store.daily);
-    else startGame('daily',puzzleForDay(di));
+    var di=dayIndex(),idx=puzzleForDay(di);
+    if(store.daily&&store.daily.day===di&&store.daily.idx===idx)startGame('daily',idx,store.daily);
+    else startGame('daily',idx);
   });
+  $('practiceSize').addEventListener('change',function(){
+    store.practiceSize=this.value;save();toast('Practice size: '+this.options[this.selectedIndex].text);});
   $('practiceBtn').addEventListener('click',function(){
-    if(store.practice&&!store.practice.done)startGame('practice',store.practice.idx,store.practice);
-    else startGame('practice',Math.floor(Math.random()*PUZZLES.length));
+    if(store.practice&&!store.practice.done&&PUZZLES[store.practice.idx])startGame('practice',store.practice.idx,store.practice);
+    else startGame('practice',nextPracticeIdx());
   });
-  $('newPracticeBtn').addEventListener('click',function(){startGame('practice',Math.floor(Math.random()*PUZZLES.length));});
+  $('newPracticeBtn').addEventListener('click',function(){startGame('practice',nextPracticeIdx());});
   $('backHome').addEventListener('click',function(){
     persist();clearInterval(timerInt);
     $('game').classList.add('hidden');$('home').classList.remove('hidden');renderHome();window.scrollTo(0,0);
@@ -533,7 +585,7 @@ function init(){
   });
   /* refresh mid-puzzle: resume straight back into an unfinished session */
   var s=store.session;
-  if(s&&!s.done&&(s.mode==='practice'||s.day===dayIndex())){
+  if(s&&!s.done&&PUZZLES[s.idx]&&(s.mode==='practice'||(s.day===dayIndex()&&s.idx===puzzleForDay(s.day)))){
     startGame(s.mode,s.idx,s);
   }
   if('serviceWorker' in navigator){
@@ -564,7 +616,7 @@ async function checkForUpdate(){
 document.addEventListener('DOMContentLoaded',init);
 })();
 </script>
-<!-- Support & Feedback v1.1.7 -->
+<!-- Support & Feedback v1.1.8 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -598,7 +650,7 @@ document.addEventListener('DOMContentLoaded',init);
 <div class="sf-status" id="sfStatus" role="status" aria-live="polite"></div></div></div>
 <script>
 (function(){
- var APP='Kernal Krossword',VER='v1.1.7',cat='Bug';
+ var APP='Kernal Krossword',VER='v1.1.8',cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();
