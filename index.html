@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kernal Krossword — Daily Word Game</title>
+<meta name="description" content="Guess the hidden 5-letter word in 6 tries. One daily word for everyone, plus unlimited practice. Free, no download, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:title" content="Kernal Krossword — Daily Word Game">
+<meta property="og:description" content="Guess the hidden 5-letter word in 6 tries. A fresh word every day, streaks and stats.">
+<meta property="og:url" content="https://kernalkrossword.pages.dev/"><meta property="og:image" content="https://kernalkrossword.pages.dev/og-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kernal Krossword letter tiles">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kernal Krossword — Daily Word Game">
+<meta name="twitter:description" content="Guess the hidden 5-letter word in 6 tries."><meta name="twitter:image" content="https://kernalkrossword.pages.dev/og-card.png">
+<meta name="theme-color" content="#0a0c28">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>window.__installPrompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__installPrompt=e;});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0c28;--cyan:#00dcff;--violet:#a06bff;--pink:#ff2d96;--gold:#ffd23c;--text:#f2f5ff;--muted:#aab6e8;--correct:#22c55e;--present:#eab308;--absent:#3a4066}
+body.cb{--correct:#2563eb;--present:#f97316}
+body{margin:0;font-family:Rajdhani,system-ui,sans-serif;background:radial-gradient(800px 450px at 50% -10%,rgba(160,107,255,.35),transparent 60%),radial-gradient(600px 400px at 90% 110%,rgba(255,45,150,.22),transparent 60%),var(--bg);color:var(--text);min-height:100dvh}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 36px}
+.hidden{display:none!important}
+header{text-align:center} .logo{width:92px;height:92px;border-radius:24px;box-shadow:0 0 0 3px rgba(0,220,255,.5),0 0 36px rgba(255,45,150,.5)}
+h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(32px,9vw,48px);letter-spacing:2px;margin:12px 0 2px;background:linear-gradient(92deg,var(--cyan),#fff 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--gold);font-weight:700;font-size:20px;margin:4px 0 14px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px;font-weight:700;background:var(--cyan);color:#0a0c28;width:100%;margin:6px 0;font-size:18px}
+button.gold{background:var(--gold)} button.pink{background:var(--pink);color:#fff}
+button.ghost{background:rgba(255,255,255,.1);color:var(--text)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.footer{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.footer button{width:auto;padding:9px 13px;font-size:15px;background:rgba(255,255,255,.1);color:var(--text)}
+.small{color:var(--muted);font-weight:600}
+#board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;width:min(330px,88vw);margin:14px auto}
+.brow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tile{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:clamp(24px,7vw,34px);font-weight:900;border:2px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.05);text-transform:uppercase;transition:transform .25s}
+.tile.filled{border-color:var(--cyan);transform:scale(1.04)}
+.tile.correct{background:var(--correct);border-color:var(--correct);color:#fff}
+.tile.present{background:var(--present);border-color:var(--present);color:#111}
+.tile.absent{background:var(--absent);border-color:var(--absent);color:#cfd6ff}
+.tile.flip{animation:flip .5s ease both}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.shake{animation:shake .45s}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+#kb{max-width:500px;margin:10px auto}
+.krow{display:flex;gap:5px;justify-content:center;margin:5px 0}
+.key{flex:1;min-width:0;padding:15px 0;margin:0;font-size:17px;border-radius:9px;background:rgba(255,255,255,.14);color:var(--text)}
+.key.wide{flex:1.6;font-size:14px}
+.key.correct{background:var(--correct);color:#fff}.key.present{background:var(--present);color:#111}.key.absent{background:#23264a;color:#7c86b8}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#fff;color:#111;padding:12px 18px;border-radius:999px;font-weight:700;z-index:60;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.sheet>div{background:#14173d;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:20px;max-width:460px;width:100%;margin-top:5vh}
+.statGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.statGrid div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px}.statGrid b{font-size:26px;display:block}
+.dist{display:flex;align-items:center;gap:8px;margin:4px 0}.dist i{display:block;height:20px;background:var(--cyan);border-radius:5px;min-width:22px;color:#0a0c28;font-style:normal;font-weight:700;padding:0 6px}
+.ex{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:8px;font-weight:900;margin:2px;border:2px solid rgba(255,255,255,.3)}
+.ex.correct{background:var(--correct);color:#fff}.ex.present{background:var(--present);color:#111}.ex.absent{background:var(--absent)}
+#updateBanner{background:var(--gold);color:#111;font-weight:800;text-align:center;padding:12px;border-radius:14px;margin:10px 0;cursor:pointer}
+footer{text-align:center;color:#6f7bb8;font-weight:600;margin-top:22px}
+</style></head><body><div class="wrap">
+<div id="updateBanner" class="hidden">✨ New version ready — tap to refresh (your game stays put)</div>
+
+<section id="home">
+<header><img class="logo" src="icon-512.png" alt="Kernal Krossword logo"><h1>KERNAL KROSSWORD</h1>
+<p class="tag">🍿 One word a day. Six tries. Pop it!</p></header>
+<div class="card"><h2 style="margin-top:0">📅 Daily Word</h2>
+<p class="small" id="dailyInfo"></p>
+<button id="dailyBtn" class="gold">▶ Play Today's Word</button>
+<button id="practiceBtn" class="pink">🎲 Practice — unlimited words</button>
+<p class="small">Practice doesn't affect your streak.</p></div>
+<div class="card"><h3 style="margin-top:0">🏆 Your streak</h3><div id="homeStats"></div></div>
+<div class="footer">
+<button data-panel="how">📖 How to play</button><button data-panel="stats">🏆 Stats</button>
+<button data-panel="settings">⚙️ Settings</button><button id="shareBtn">↗ Share</button>
+<button id="installBtn">📲 Install</button><button type="button" data-support-feedback>💬 Support &amp; Feedback</button>
+</div>
+<div class="card hidden" id="panel-how"><h3>How to play</h3>
+<p>Guess the hidden <b>5-letter word</b> in <b>6 tries</b>. Every guess must be a real word. After each guess the tiles change colour:</p>
+<p><span class="ex correct">P</span> <b>Green</b> — right letter, right spot.</p>
+<p><span class="ex present">O</span> <b>Yellow</b> — letter is in the word, wrong spot.</p>
+<p><span class="ex absent">P</span> <b>Grey</b> — letter is not in the word (or no more copies of it).</p>
+<p>A new Daily word arrives at midnight your time — the same word for everyone that day. Share your result grid without spoiling the answer!</p></div>
+<div class="card hidden" id="panel-stats"><h3>🏆 Stats</h3><div id="statsBody"></div>
+<button id="resetStats" class="ghost">Reset stats</button></div>
+<div class="card hidden" id="panel-settings"><h3>⚙️ Settings</h3>
+<button id="setCB" class="ghost"></button><button id="setSound" class="ghost"></button>
+<button type="button" class="ghost" data-support-feedback>💬 Support &amp; Feedback</button></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="row" style="align-items:center">
+<button id="backHome" class="ghost" style="flex:0 0 auto;width:auto">⌂ Home</button>
+<div style="text-align:center"><b id="gameTitle" style="font-family:Orbitron">Kernal Krossword</b><div class="small" id="gameMeta"></div></div>
+<button id="howBtn" class="ghost" style="flex:0 0 auto;width:auto" aria-label="How to play">?</button></div>
+<div id="board" aria-label="Guess board"></div>
+<p class="small" id="gameMsg" style="text-align:center;min-height:24px"></p>
+<div id="kb"></div>
+<div id="endBox" class="card hidden" style="text-align:center"></div>
+</section>
+<footer>Kernal Krossword · A PopMash game · Free in your browser<br><span id="footVer">v1.0.0</span></footer>
+</div>
+<div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script id="kf-core">
+"use strict";
+var APP_VERSION="v1.0.0", APP_URL="https://kernalkrossword.pages.dev/";
+var ANSWERS="about above abuse actor acute adapt admit adopt adore adult after again agent agile agree ahead aisle alarm album alert alien align alike alive alley allow alone aloud alpha altar alter amber among ample amuse angel anger angle angry ankle annoy apart apple apply apron arena argue arise armor aroma arose array arrow ashen aside aspen asset atone attic audio audit avoid awake award aware awful awoke azure bacon badge badly bagel baked baker balmy banal banjo barge baron basic basil basin basis baste batch bathe baton bayou beach beard beast beech beefy began begin begun beige being belch belly below bench beret berry berth beset bible bicep bigot bilge bingo binge birch birth bison black blade blame bland blank blast blaze bleak bleed blend bless blind blink bliss block blond blood bloom blown bluff blunt blush board boast bogus bonus boost booth booty booze borne bosom botch bough bound bowel boxer brace braid brain brake brand brass brave bravo brawl bread break breed bribe brick bride brief brine bring brink brisk broad broil broke brood brook broom broth brown brush brute buddy budge buggy bugle build built bulge bulky bully bunch bunny burly burnt burst bushy buyer bylaw cabin cable cache caddy cadet cagey cairn caked camel cameo campy canal candy canoe canon caper cargo carol carry carve caste catch cater catty cause cease cedar celeb cello chafe chaff chain chair chalk champ chant chaos charm chart chase chasm cheap cheat check cheek cheer chess chest chewy chick chide chief child chili chill chime chimp china chino chirp chive chock choir choke chomp chose chuck chunk churn chute cider cigar cinch circa cited civic civil claim clamp clang clank clash clasp class clean clear cleat cleft clerk click cliff climb cling clink cloak clock clone close cloth cloud clout clove clown cluck clump clung coach coast cocoa coded coder codes comic cones coral corky corny corps couch cough could count coupe court coven cover covet cowed cower cowry coyly crack craft cramp crane crank crash crate crave crawl craze crazy creak cream credo creed creek creep crepe crept cress crest crick cried crier cries crime crimp crisp croak crock crone crony crook croon cross croup crowd crown crude cruel cruet crumb crush crust crypt cubby cubic cumin cupid curio curly curry curse curve curvy cushy cutey cutie cycle cynic daddy daily dairy daisy dally dance dandy dared darer dares dated dater dates datum dauby daunt debut decay horse sheep tiger zebra puppy mouse moose goose eagle robin raven stork heron egret finch shark whale squid snail snake llama panda koala otter skunk hyena drake lemon melon mango peach olive onion thyme pecan acorn house condo porch patio stove towel table sheet quilt river ocean shore marsh swamp storm frost sleet flood abide abort amaze baler bandy basal baser batty beady befit beget belie belle bevel bezel biddy bidet billy biota biped bitty blare bleat bleep blimp blitz bloat bloke bloop bluer blurb blurt bobby bogey boggy bombe boney bongo booed boozy borax boron bosun boule bower brash brawn briar briny brunt burro busty butch butte buxom byway cabal cacao cacti decor decoy decry deedy defer defog defor rugby medal loser point field track relay pupil grade ruler globe atlas lunch snack paper music piano viola flute organ lyric verse tempo chord scale tenor opera plane pilot hotel motel ferry train metro truck nurse judge mason mouth teeth tooth elbow wrist thumb waist heart liver skull spine joint green white ivory lilac solid vapor steam smoke flame spark ember ashes stone sunny rainy snowy windy foggy humid muggy happy merry jolly proud tense panic loved sweet salty spicy tasty yummy deity delay delve demon demur denim dense depot depth derby detox deuce devil dewed dewey eager early earth easel eaten eater eaves ebbed ebony ebook eclat ecoli edict edify educe eerie eider eight eject eking elate elder elect elegy elfin elide elite elope elude elves fable facet faint fairy faith faker fakes fakir false fancy farce fared fares gable gaffe gaged gages habit hacky hades hadji tried dried fried faked hoped moped roped taped typed wiped saved waved moved lived dived small large short thick heavy light quiet rough sharp round steep young fresh stale dirty messy moist soggy tired empty tough funny silly risky lucky thing stuff place world space night today month often never woman women enemy guest queen royal madam plaza store phone radio watch stamp glass plate spoon knife razor shave serve prove think learn teach study write speak smell taste touch laugh smile shout stand sleep dream drink grill roast toast slice spill throw punch fetch email visit drive pedal skate jaded drill screw level valve motor wheel frame lever dozen score north south right under front where whose first third fifth sixth ninth tenth grape".split(" ");
+var GUESSES="abide abort about above abuse acorn actor acute adapt adieu admit adopt adore adult after again agent agile agree ahead aisle alarm album alert alien align alike alive alley allow alone aloud alpha altar alter amaze amber among ample amuse angel anger angle angry ankle annoy apart apple apply apron arena argue arise armor aroma arose array arrow ashen ashes aside aspen asset atlas atone attic audio audit avoid awake award aware awful awoke azure bacon badge badly bagel baked baker baler balls balmy banal bandy banjo barge baron basal baser basic basil basin basis baste batch bathe baton batty bayou beach beady beard beast beech beefy befit began beget begin begun beige being belch belie belle bells belly below bench beret berry berth beset bevel bezel bible bicep biddy bidet bigot bilge bills billy binge bingo biota biped birch birth bison bitty black blade blame bland blank blare blast blaze bleak bleat bleed bleep blend bless blimp blind blink bliss blitz bloat block bloke blond blood bloom bloop blown bluer blues bluff blunt blurb blurt blush board boast bobby bogey boggy bogus bombe boney bongo bonus booed books boost booth boots booty booze boozy borax borne boron bosom bossa bosun botch bough boule bound bowel bower bowls boxer brace braid brain brake brand brash brass brave bravo brawl brawn bread break breed briar bribe brick bride brief brine bring brink briny brisk broad broil broke brood brook broom broth brown brunt brush brute buddy budge buggy bugle build built bulge bulky bully bunch bunny burly burnt burro burst bushy busty butch butte buxom buyer bylaw byway cabal cabin cable cacao cache cacti caddy cadet cagey cairn caked cakes calls camel cameo camps campy canal candy canoe canon caper cards cares cargo carol carry carts carve cases caste catch cater catty cause caves cease cedar celeb cello cells chafe chaff chain chair chalk champ chant chaos charm chart chase chasm chats cheap cheat check cheek cheer chess chest chewy chick chide chief child chili chill chime chimp china chino chips chirp chive chock choir choke chomp chops chord chose chuck chunk churn chute cider cigar cinch circa cited civic civil claim clamp clang clank clash clasp class clean clear cleat cleft clerk click cliff climb cling clink cloak clock clone close cloth cloud clout clove clown clubs cluck clump clung coach coals coast coats cocoa coded coder codes coils coins colts combs comic condo cones conga cooks cools coral cords cores corky corns corny corps costs couch cough could count coupe court coven cover covet cowed cower cowry coyly crabs crack craft cramp crane crank crash crate crave crawl craze crazy creak cream credo creed creek creep crepe crept cress crest crews crick cried crier cries crime crimp crisp croak crock crone crony crook croon crops cross croup crowd crown crude cruel cruet crumb crush crust crypt cubby cubes cubic cumin cupid cures curio curls curly curry curse curve curvy cushy cutey cutie cycle cynic daddy daily dairy daisy dales dally dames damps dance dandy dared darer dares darts dated dater dates datum dauby daunt dawns deads deals deans dears debts debut decay decet decks decor decoy decry deeds deedy deeps deers defer defog defor deity delay delve demon demos demur denim dense dents depot depth derby desks detox deuce devil dewed dewey dials dices diets dimes dines dings dirts dirty disco disks dived dives docks dolls domes doors doses doves downs dozen drake draws dream dried drill drink drips drive drops drums ducks dudes duets dulls dumps dunes dusks dusts dyers eager eagle earls early earns earth easel eases easts eaten eater eaves ebbed ebony ebook echos eclat ecoli edges edict edify edits educe eerie egret eider eight eject eking elate elbow elder elect elegy elfin elide elite elope elude elves email ember emits empty enemy epics ergos essay evens evers evils exams exits expos fable faces facet facts fades fails faint fairs fairy faith faked faker fakes fakir falls false fames fancy fangs farce fared fares farms fasts fates fawns fears feats feeds feels feets fells felts ferns ferry fests fetch feuds field fifth files fills films finch finds fines fires firms first fists fives flags flame flaps flats flaws fleas fleds flees flews flexs flips flits flood flops flows flute foams foggy foils folds folks fonds fonts foods fools foots fords fores forks forms forts fouls fours fowls frame frays frees fresh frets fried frogs froms front frost fuels fulls funds funks funny furls fuses fuzzs gable gaffe gaged gages gains gaits galas gales galls games gangs garbs gates gazes gears geeks genes gents germs gifts gilds gills gilts girds girls gists gives glads glams glass glens glibs glims globe globs gloms glows glues glums gluts gnaws goads goals goats golds golfs gones gongs goods goofs goons goose gores gouts gowns grabs grade grams grape grays green grids grill grims grins grips grits grows grubs guest gulfs gulls gulps gurus gushs gusts gyros habit hacks hacky hades hadji haiku hails hairs hales halls halos halts hands hangs happy hards hares harms harps hashs hasps hasts hates hauls haves hawks hazes heads heals heaps hears heart heats heavy heeds heels hefts heirs helds hells helms helps hemps herbs herds heres heron hewns hicks hides highs hikes hills hilts hinds hints hires hists hives hoars hoaxs hocks hoers holds holes holys homes hones honks hoods hoofs hooks hoops hoots hoped hopes horns horse hoses hosts hotel hours house howls huffs huges hulks hulls humid humps hungs hunks hunts hurls hurts hushs husks hyena hymns hypes hypos icons ideas idles idols idyls ileal ileum ileus iliac ilium intro ivory jaded joint jolly judge knife koala large laugh learn lemon level lever light lilac lived liver llama loser loved lucky lunch lyric madam mambo mango marsh mason medal melon merry messy metal meter metro moist month moose moped motel motor mouse mouth moved muggy music never night ninth nonet north nurse ocean octet often olive onion opera organ otter ouija outro panda panic paper patio peach pecan pedal phone piano pilot place plane plate plaza point polka poppy porch prose proud prove psalm punch pupil puppy queen queue quiet quilt radio rainy raven razor relay rhyme right risky river roast robin roped rough round royal rugby ruler rumba salsa salty sassy saved scale score screw serve shark sharp shave sheep sheet shore short shout silly sixth skate skull skunk slate sleep sleet slice small smell smile smoke snack snail snake snowy soggy solid south space spark speak spicy spill spine spoon squid stale stamp stand stare steam steep stone store stork storm stove study stuff sunny swamp sweet table tango taped taste tasty teach teeth tempo tenor tense tenth thick thing think third throw thumb thyme tiger tired toast today tooth touch tough towel trace track train tried truck typed under valve vapor verse viola visit waist waltz watch waved whale wheel where white whose windy wiped woman women world wrist write young yummy zebra".split(" ");
+var GUESS_SET={}; GUESSES.forEach(function(w){GUESS_SET[w]=1;});
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var ORDER=ANSWERS.slice(); (function(){var r=mulberry32(20261224);for(var i=ORDER.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=ORDER[i];ORDER[i]=ORDER[j];ORDER[j]=t;}})();
+function dateStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dayNumber(ds){var p=ds.split("-");return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/86400000);}
+function dailyAnswer(ds){var n=dayNumber(ds||dateStr());var idx=((n%ORDER.length)+ORDER.length)%ORDER.length;return ORDER[idx];}
+function dailyNumber(ds){return dayNumber(ds||dateStr())-dayNumber("2026-12-24")+1;}
+function scoreGuess(answer,guess){
+  answer=String(answer).toLowerCase();guess=String(guess).toLowerCase();
+  var res=["absent","absent","absent","absent","absent"],counts={},i;
+  for(i=0;i<5;i++){if(guess[i]===answer[i])res[i]="correct";else counts[answer[i]]=(counts[answer[i]]||0)+1;}
+  for(i=0;i<5;i++){if(res[i]==="correct")continue;if(counts[guess[i]]>0){res[i]="present";counts[guess[i]]--;}}
+  return res;
+}
+function isValidGuess(w){return /^[a-z]{5}$/.test(w)&&!!GUESS_SET[w];}
+function prevDateStr(ds){var p=ds.split("-");var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]-1));return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");}
+function emptyStats(){return{played:0,won:0,curStreak:0,maxStreak:0,dist:[0,0,0,0,0,0],lastDate:"",lastWon:false};}
+function applyDailyResult(stats,ds,won,guesses){
+  if(stats.lastDate===ds)return stats;
+  stats.played++;
+  if(won){stats.won++;stats.dist[Math.min(6,Math.max(1,guesses))-1]++;
+    stats.curStreak=(stats.lastDate===prevDateStr(ds)&&stats.lastWon)?stats.curStreak+1:1;
+    if(stats.curStreak>stats.maxStreak)stats.maxStreak=stats.curStreak;
+  }else stats.curStreak=0;
+  stats.lastDate=ds;stats.lastWon=!!won;return stats;
+}
+function shareText(ds,rows,won,cb){
+  var head="Kernal Krossword #"+dailyNumber(ds)+" "+(won?rows.length:"X")+"/6";
+  var grid=rows.map(function(r){return r.map(function(s){return s==="correct"?(cb?"🟦":"🟩"):s==="present"?(cb?"🟧":"🟨"):"⬛";}).join("");}).join("\n");
+  return head+"\n"+grid+"\n"+APP_URL;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={ANSWERS:ANSWERS,GUESSES:GUESSES,ORDER:ORDER,dailyAnswer:dailyAnswer,dailyNumber:dailyNumber,scoreGuess:scoreGuess,isValidGuess:isValidGuess,emptyStats:emptyStats,applyDailyResult:applyDailyResult,shareText:shareText,dateStr:dateStr,prevDateStr:prevDateStr};}
+</script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var LS={stats:"kf_stats_v1",daily:"kf_daily_v1",practice:"kf_practice_v1",prefs:"kf_prefs_v1",active:"kf_active_v1"};
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var prefs=Object.assign({cb:false,sound:true},lsGet(LS.prefs,{}));
+var stats=Object.assign(emptyStats(),lsGet(LS.stats,{}));
+var G=null,busy=false;
+function toast(m,ms){var t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.add("hidden");},ms||2400);}
+function beep(f){if(!prefs.sound)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=beep._c||(beep._c=new C());var o=c.createOscillator(),g=c.createGain();o.frequency.value=f||620;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.1);}catch(e){}}
+function applyPrefs(){document.body.classList.toggle("cb",!!prefs.cb);
+  $("setCB").textContent="🎨 Colourblind colours (blue/orange): "+(prefs.cb?"ON":"OFF");
+  $("setSound").textContent="🔊 Sound: "+(prefs.sound?"ON":"OFF");}
+function statsHTML(){
+  var pct=stats.played?Math.round(100*stats.won/stats.played):0;
+  var max=Math.max(1,Math.max.apply(null,stats.dist));
+  var h='<div class="statGrid"><div><b>'+stats.played+'</b>Played</div><div><b>'+pct+'%</b>Win %</div><div><b>'+stats.curStreak+'</b>Streak 🔥</div><div><b>'+stats.maxStreak+'</b>Best streak</div></div><h4>Guess distribution</h4>';
+  for(var i=0;i<6;i++)h+='<div class="dist"><span>'+(i+1)+'</span><i style="width:'+Math.max(8,100*stats.dist[i]/max)+'%">'+stats.dist[i]+'</i></div>';
+  return h;
+}
+function renderHome(){
+  var today=dateStr(),saved=lsGet(LS.daily,null);
+  var done=saved&&saved.date===today&&saved.finished;
+  var inProg=saved&&saved.date===today&&!saved.finished&&saved.guesses.length;
+  $("dailyInfo").textContent="Kernal Krossword #"+dailyNumber(today)+" · "+today+(done?(saved.won?" · Solved in "+saved.guesses.length+"/6 🎉":" · Finished — back tomorrow!"):inProg?" · In progress ("+saved.guesses.length+"/6)":" · Same word for everyone today");
+  $("dailyBtn").textContent=done?"📅 See Today's Result":inProg?"▶ Continue Today's Word":"▶ Play Today's Word";
+  $("homeStats").innerHTML=statsHTML();$("statsBody").innerHTML=statsHTML();
+}
+function show(id){$("home").classList.toggle("hidden",id!=="home");$("game").classList.toggle("hidden",id!=="game");window.scrollTo(0,0);}
+function saveGame(){
+  if(!G)return;
+  var data={mode:G.mode,date:G.date,answer:G.answer,guesses:G.guesses,current:G.current,finished:G.finished,won:G.won};
+  lsSet(G.mode==="daily"?LS.daily:LS.practice,data);lsSet(LS.active,G.mode);
+}
+function startGame(mode,restore){
+  var today=dateStr(),saved=restore?lsGet(mode==="daily"?LS.daily:LS.practice,null):null;
+  if(mode==="daily"&&saved&&saved.date!==today)saved=null;
+  if(saved&&saved.answer){G={mode:mode,date:saved.date||today,answer:saved.answer,guesses:saved.guesses||[],current:saved.current||"",finished:!!saved.finished,won:!!saved.won};}
+  else{G={mode:mode,date:today,answer:mode==="daily"?dailyAnswer(today):ANSWERS[Math.floor(Math.random()*ANSWERS.length)],guesses:[],current:"",finished:false,won:false};}
+  show("game");renderGame();saveGame();
+  if(G.finished)showEnd();
+}
+function keyStates(){
+  var rank={absent:1,present:2,correct:3},out={};
+  G.guesses.forEach(function(g){var s=scoreGuess(G.answer,g);for(var i=0;i<5;i++){if(!out[g[i]]||rank[s[i]]>rank[out[g[i]]])out[g[i]]=s[i];}});
+  return out;
+}
+function renderGame(flipRow){
+  $("gameTitle").textContent=G.mode==="daily"?"📅 Daily #"+dailyNumber(G.date):"🎲 Practice";
+  $("gameMeta").textContent=G.mode==="daily"?G.date:"Unlimited · streak safe";
+  var b=$("board");b.innerHTML="";
+  for(var r=0;r<6;r++){
+    var row=document.createElement("div");row.className="brow";row.id="row"+r;
+    var word=r<G.guesses.length?G.guesses[r]:(r===G.guesses.length?G.current:"");
+    var sc=r<G.guesses.length?scoreGuess(G.answer,G.guesses[r]):null;
+    for(var c=0;c<5;c++){
+      var t=document.createElement("div");t.className="tile";
+      t.textContent=word[c]||"";
+      if(sc){t.classList.add(sc[c]);if(flipRow===r){t.classList.add("flip");t.style.animationDelay=(c*0.12)+"s";}}
+      else if(word[c])t.classList.add("filled");
+      row.appendChild(t);
+    }
+    b.appendChild(row);
+  }
+  var ks=keyStates();
+  document.querySelectorAll(".key[data-k]").forEach(function(k){
+    k.className="key"+(k.dataset.k.length>1?" wide":"")+(ks[k.dataset.k]?" "+ks[k.dataset.k]:"");
+  });
+  if(!G.finished)$("endBox").classList.add("hidden");
+}
+function buildKeyboard(){
+  var rows=["qwertyuiop","asdfghjkl","zxcvbnm"],kb=$("kb");kb.innerHTML="";
+  rows.forEach(function(r,ri){
+    var row=document.createElement("div");row.className="krow";
+    if(ri===2){var e=document.createElement("button");e.className="key wide";e.dataset.k="enter";e.textContent="ENTER";e.onclick=function(){press("enter");};row.appendChild(e);}
+    r.split("").forEach(function(ch){var k=document.createElement("button");k.className="key";k.dataset.k=ch;k.textContent=ch.toUpperCase();k.onclick=function(){press(ch);};row.appendChild(k);});
+    if(ri===2){var d=document.createElement("button");d.className="key wide";d.dataset.k="back";d.textContent="⌫";d.onclick=function(){press("back");};row.appendChild(d);}
+    kb.appendChild(row);
+  });
+}
+function press(k){
+  if(!G||G.finished||busy)return;
+  if(k==="back"){G.current=G.current.slice(0,-1);renderGame();saveGame();return;}
+  if(k==="enter"){submit();return;}
+  if(/^[a-z]$/.test(k)&&G.current.length<5){G.current+=k;beep(520);renderGame();saveGame();}
+}
+function submit(){
+  var w=G.current;
+  if(w.length<5){toast("Need 5 letters");shake();return;}
+  if(!isValidGuess(w)){toast("Not in word list");shake();beep(180);return;}
+  busy=true;G.guesses.push(w);G.current="";
+  var row=G.guesses.length-1;renderGame(row);saveGame();
+  var won=w===G.answer;
+  setTimeout(function(){
+    busy=false;
+    if(won||G.guesses.length>=6){
+      G.finished=true;G.won=won;saveGame();
+      if(G.mode==="daily"){stats=applyDailyResult(stats,G.date,won,G.guesses.length);lsSet(LS.stats,stats);}
+      beep(won?880:220);showEnd();renderHome();
+    }else{
+      var sc=scoreGuess(G.answer,w),greens=sc.filter(function(s){return s==="correct";}).length;
+      $("gameMsg").textContent=greens?greens+" in the right spot — keep popping!":"No greens yet — try new letters.";
+    }
+  },750);
+}
+function shake(){var r=$("row"+G.guesses.length);if(r){r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake");}}
+function countdown(){
+  var now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  var s=Math.max(0,Math.floor((mid-now)/1000));
+  return Math.floor(s/3600)+"h "+String(Math.floor(s%3600/60)).padStart(2,"0")+"m "+String(s%60).padStart(2,"0")+"s";
+}
+function showEnd(){
+  var rows=G.guesses.map(function(g){return scoreGuess(G.answer,g);});
+  var h="<h3>"+(G.won?"🎉 You popped it in "+G.guesses.length+"/6!":"🍿 Out of tries!")+"</h3>";
+  if(!G.won)h+="<p>The word was <b style='text-transform:uppercase'>"+G.answer+"</b></p>";
+  if(G.mode==="daily")h+="<p class='small'>Next daily in <b id='cd'>"+countdown()+"</b> · Streak 🔥 "+stats.curStreak+"</p>"+statsHTML();
+  h+='<button id="shareResult" class="gold">↗ Share result</button>';
+  h+=G.mode==="daily"?'<button id="playPractice" class="pink">🎲 Practice while you wait</button>':'<button id="playAgain" class="pink">🎲 Another practice word</button>';
+  var box=$("endBox");box.innerHTML=h;box.classList.remove("hidden");
+  $("shareResult").onclick=function(){
+    var text=G.mode==="daily"?shareText(G.date,rows,G.won,prefs.cb):
+      "Kernal Krossword practice "+(G.won?G.guesses.length:"X")+"/6\n"+rows.map(function(r){return r.map(function(s){return s==="correct"?(prefs.cb?"🟦":"🟩"):s==="present"?(prefs.cb?"🟧":"🟨"):"⬛";}).join("");}).join("\n")+"\n"+APP_URL;
+    if(navigator.share)navigator.share({title:"Kernal Krossword",text:text}).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Result copied — paste it anywhere!");});
+    else toast(text,6000);
+  };
+  var pp=$("playPractice");if(pp)pp.onclick=function(){startGame("practice",false);};
+  var pa=$("playAgain");if(pa)pa.onclick=function(){startGame("practice",false);};
+  clearInterval(showEnd._t);
+  if(G.mode==="daily")showEnd._t=setInterval(function(){var el=$("cd");if(el)el.textContent=countdown();else clearInterval(showEnd._t);},1000);
+}
+function shareApp(){
+  var text="Play Kernal Krossword with me — guess the daily 5-letter word in 6 tries! 🍿 "+APP_URL;
+  if(navigator.share)navigator.share({title:"Kernal Krossword",text:text,url:APP_URL}).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Link copied!");});
+  else toast(APP_URL,5000);
+}
+function isStandalone(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
+function showSheet(html){$("sheetBody").innerHTML=html;$("sheet").classList.remove("hidden");}
+function installApp(){
+  if(window.__installPrompt){window.__installPrompt.prompt();window.__installPrompt.userChoice.then(function(r){if(r.outcome==="accepted")$("installBtn").classList.add("hidden");window.__installPrompt=null;});return;}
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent))
+    showSheet('<div style="text-align:center"><img src="icon-192.png" style="width:72px;border-radius:16px"><h3>Install Kernal Krossword</h3><p>Tap <b>Share ⬆️</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</p><button class="gold" onclick="document.getElementById(\'sheet\').classList.add(\'hidden\')">Got it</button></div>');
+  else showSheet('<h3>Install Kernal Krossword</h3><p>Open your browser menu <b>⋮</b> and tap <b>Install app</b> / <b>Add to Home screen</b>.</p><button id="copyAppLink">📋 Copy link</button><button class="ghost" onclick="document.getElementById(\'sheet\').classList.add(\'hidden\')">Close</button>'),
+    $("copyAppLink").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(APP_URL).then(function(){toast("Link copied.");});};
+}
+function init(){
+  $("footVer").textContent=APP_VERSION;applyPrefs();buildKeyboard();renderHome();
+  $("dailyBtn").onclick=function(){startGame("daily",true);};
+  $("practiceBtn").onclick=function(){
+    var saved=lsGet(LS.practice,null);
+    startGame("practice",!!(saved&&!saved.finished&&(saved.guesses.length||saved.current)));
+  };
+  $("backHome").onclick=function(){lsSet(LS.active,"");renderHome();show("home");};
+  $("shareBtn").onclick=shareApp;$("installBtn").onclick=installApp;
+  if(isStandalone())$("installBtn").classList.add("hidden");
+  $("howBtn").onclick=function(){showSheet($("panel-how").innerHTML+'<button class="gold" onclick="document.getElementById(\'sheet\').classList.add(\'hidden\')">Got it</button>');};
+  $("sheet").onclick=function(e){if(e.target===$("sheet"))$("sheet").classList.add("hidden");};
+  document.querySelectorAll("[data-panel]").forEach(function(b){b.onclick=function(){
+    ["how","stats","settings"].forEach(function(p){$("panel-"+p).classList.toggle("hidden",p!==b.dataset.panel||!$("panel-"+p).classList.contains("hidden"));});
+    renderHome();};});
+  $("setCB").onclick=function(){prefs.cb=!prefs.cb;lsSet(LS.prefs,prefs);applyPrefs();if(G)renderGame();};
+  $("setSound").onclick=function(){prefs.sound=!prefs.sound;lsSet(LS.prefs,prefs);applyPrefs();};
+  $("resetStats").onclick=function(){
+    if(this.dataset.arm){stats=emptyStats();lsSet(LS.stats,stats);renderHome();this.textContent="Reset stats";delete this.dataset.arm;}
+    else{this.dataset.arm="1";this.textContent="Tap again to confirm reset";}};
+  document.addEventListener("keydown",function(e){
+    if($("game").classList.contains("hidden"))return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==="Enter")press("enter");
+    else if(e.key==="Backspace")press("back");
+    else if(/^[a-zA-Z]$/.test(e.key))press(e.key.toLowerCase());
+  });
+  var active=lsGet(LS.active,"");
+  if(active==="daily"||active==="practice")startGame(active,true);
+  checkForUpdate(true);setInterval(function(){checkForUpdate(false);},15*60*1000);
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
+    reg.update();document.addEventListener("visibilitychange",function(){if(!document.hidden)reg.update();});
+    setInterval(function(){reg.update();},15*60*1000);}).catch(function(){});
+  var reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    var last=+sessionStorage.getItem("kf_sw_reload")||0;
+    if(reloading||Date.now()-last<30000)return;reloading=true;
+    sessionStorage.setItem("kf_sw_reload",Date.now());location.reload();});
+}
+async function checkForUpdate(onLoad){
+  try{
+    var res=await fetch("index.html?update-check="+Date.now(),{cache:"no-store"});
+    var text=await res.text();var m=text.match(/APP_VERSION\s*=\s*"(v[0-9.]+)"/);
+    if(m&&m[1]!==APP_VERSION){
+      var last=+sessionStorage.getItem("kf_auto_reload")||0;
+      if(onLoad&&Date.now()-last>60000){
+        sessionStorage.setItem("kf_auto_reload",Date.now());
+        if(window.caches){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));}
+        location.replace(location.pathname+"?fresh="+Date.now());
+      }else{
+        var b=$("updateBanner");b.textContent="✨ New version "+m[1]+" is ready — tap to refresh (your game stays put)";
+        b.classList.remove("hidden");
+        b.onclick=async function(){if(window.caches){var ks=await caches.keys();await Promise.all(ks.map(function(k){return caches.delete(k);}));}
+          location.replace(location.pathname+"?fresh="+Date.now());};
+      }
+    }
+  }catch(e){}
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+<!-- Support & Feedback v1.0.0 -->
+<style>
+.sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
+.sf-overlay.open{display:flex}
+.sf-sheet{background:#172033;color:#f4f6fb;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px;padding:20px;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.sf-sheet h3{margin:0 36px 6px 0;font-size:20px}.sf-sub{opacity:.78;font-size:13px;margin:0 0 14px;line-height:1.45}
+.sf-close{float:right;border:0;background:rgba(255,255,255,.12);color:inherit;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer}
+.sf-cats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.sf-cat{border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.sf-cat[aria-pressed="true"]{background:#f5c451;color:#2a1e00;border-color:#f5c451}
+.sf-sheet label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.sf-sheet textarea,.sf-sheet input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.sf-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sf-send{flex:1;min-width:150px;border:0;border-radius:12px;padding:14px;background:#f5c451;color:#2a1e00;font-weight:900;font-size:16px;cursor:pointer}
+.sf-copy{flex:1;min-width:130px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px;background:transparent;color:inherit;font-weight:800;cursor:pointer}
+.sf-status{min-height:20px;font-size:13px;margin-top:10px;color:#ffd97a}
+</style>
+<div class="sf-overlay" id="supportFeedbackOverlay" role="dialog" aria-modal="true" aria-labelledby="sfTitle">
+<div class="sf-sheet"><button class="sf-close" id="sfClose" type="button" aria-label="Close">✕</button>
+<h3 id="sfTitle">💬 Support &amp; Feedback</h3>
+<p class="sf-sub">Tell us what happened or what you'd love next. Send opens your email app with everything filled in — nothing is sent until you tap Send there.</p>
+<label>What kind is it?</label><div class="sf-cats" id="sfCats">
+<button class="sf-cat" type="button" data-cat="Bug" aria-pressed="true">🐞 Bug</button>
+<button class="sf-cat" type="button" data-cat="Idea" aria-pressed="false">💡 Idea</button>
+<button class="sf-cat" type="button" data-cat="Help" aria-pressed="false">🆘 Help</button>
+<button class="sf-cat" type="button" data-cat="Other" aria-pressed="false">💬 Other</button></div>
+<label for="sfMessage">Your message</label><textarea id="sfMessage" rows="5" placeholder="What happened? What were you doing when it happened?"></textarea>
+<label for="sfName">Name (optional)</label><input id="sfName" type="text" autocomplete="name" placeholder="Your name">
+<label for="sfEmail">Email for a reply (optional)</label><input id="sfEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<div class="sf-actions"><button class="sf-send" id="sfSend" type="button">✉️ Send feedback</button>
+<button class="sf-copy" id="sfCopy" type="button">📋 Copy feedback</button></div>
+<div class="sf-status" id="sfStatus" role="status" aria-live="polite"></div></div></div>
+<script>
+(function(){
+ var APP='Kernal Krossword',VER='v1.0.0',cat='Bug';
+ var ov=document.getElementById('supportFeedbackOverlay');
+ function build(){
+  var msg=document.getElementById('sfMessage').value.trim();
+  var name=document.getElementById('sfName').value.trim();
+  var email=document.getElementById('sfEmail').value.trim();
+  var subject='['+APP+' '+VER+'] '+cat;
+  var lines=[msg,'','---','App: '+APP+' '+VER,'Category: '+cat];
+  if(name)lines.push('Name: '+name);
+  if(email)lines.push('Reply email: '+email);
+  lines.push('Device/browser: '+navigator.userAgent);
+  lines.push('Screen: '+screen.width+'x'+screen.height+' · Language: '+(navigator.language||''));
+  lines.push('Page: '+location.href.split('?')[0]);
+  return{subject:subject,body:lines.join('\n'),msg:msg};
+ }
+ function needMsg(){var b=build();if(!b.msg){document.getElementById('sfStatus').textContent='Write a quick message first 🙂';document.getElementById('sfMessage').focus();return null;}return b;}
+ function open(){ov.classList.add('open');setTimeout(function(){document.getElementById('sfMessage').focus();},60);}
+ function close(){ov.classList.remove('open');}
+ document.querySelectorAll('[data-support-feedback]').forEach(function(b){b.addEventListener('click',open);});
+ document.getElementById('sfClose').addEventListener('click',close);
+ ov.addEventListener('click',function(e){if(e.target===ov)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ document.querySelectorAll('#sfCats .sf-cat').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('#sfCats .sf-cat').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});
+ document.getElementById('sfSend').addEventListener('click',function(){var b=needMsg();if(!b)return;
+  document.getElementById('sfStatus').textContent='Opening your email app…';
+  location.href='mailto:gregorykarras7@gmail.com?subject='+encodeURIComponent(b.subject)+'&body='+encodeURIComponent(b.body);});
+ document.getElementById('sfCopy').addEventListener('click',function(){var b=needMsg();if(!b)return;
+  var text=b.subject+'\n\n'+b.body,st=document.getElementById('sfStatus');
+  function done(){st.textContent='Copied ✓ Paste it into an email to gregorykarras7@gmail.com';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){st.textContent='Copy failed — select and copy your message manually.';}ta.remove();}});
+})();
+</script>
+<!-- Source tagging: ?src=facebook|reddit|... first-touch + GoatCounter /src/ hit -->
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var raw=(q.get('src')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32);
+    if(!raw)return;
+    var key='kernalkrossword_src_first_touch';
+    try{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({src:raw,ts:Date.now()}));}catch(e){}
+    var path='/src/kernalkrossword/'+raw,tries=0;
+    (function send(){
+      if(window.goatcounter&&typeof window.goatcounter.count==='function'){
+        window.goatcounter.count({path:path,title:'Source tag'});
+      }else if(tries++<100){setTimeout(send,100);}
+    })();
+    try{q.delete('src');q.delete('utm_source');
+      var qs=q.toString();
+      history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+    }catch(e){}
+  }catch(e){}
+})();
+</script>
+<script data-goatcounter="https://cribclash.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
