@@ -1,5 +1,7 @@
 # Kernal Krossword
 
+**v1.2.8:** 💬 Support & Feedback + 💡 Suggest a Game popups with fill-out fields; Send automatically emails popmashgames@gmail.com and shows a thank-you message (email/copy fallback if auto-send fails).
+
 A PopMash daily mini crossword: mixed sizes (4x4, 4x5, 5x4, 5x5, 5x6, 6x5),
 Daily #1 = Dec 24, 2026, deterministic by local date. The 590-puzzle cycle is
 shuffled and interleaved by size, so no Daily repeats until every puzzle has
@@ -11,7 +13,7 @@ crossing letters consistent, every entry a real clued word, no duplicate
 answers within a grid.
 
 - Live: https://kernalkrossword.pages.dev/
-- Version: v1.2.7 (footer stamp + sw.js cache `kernalkrossword-v1.2.7`; bump both together)
+- Version: v1.2.8 (footer stamp + sw.js cache `kernalkrossword-v1.2.8`; bump both together)
 - Single-file game in `index.html` (puzzle set embedded), plus `manifest.json`,
   `sw.js`, SVG icons and `og-card.svg`.
 - Hosting: GitHub repo `kernal-krossword` + Cloudflare Pages project
