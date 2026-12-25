@@ -22,3 +22,5 @@ answers within a grid.
 - Hosting: GitHub repo `kernal-krossword` + Cloudflare Pages project
   `kernalkrossword`, production branch `main`, no build command, output `/`.
 - Analytics: invisible GoatCounter snippet + `?src=` first-touch source tagging.
+
+**v1.3.2:** 🔊 Narrate button in How to Play / Rules (and the welcome slides) — tap to hear the rules read aloud, tap again to stop.
