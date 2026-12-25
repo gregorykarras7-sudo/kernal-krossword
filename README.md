@@ -1,7 +1,7 @@
 # Kernal Krossword
 
 
-**v1.3.7:** 🏆 **Leaderboard win prompt** — after a win the game asks if you want to save your score to the leaderboard; Yes lets you fill in your username (prefilled if you have one), saves it and puts you on the board; No thanks and nothing is published. Asked every win, even if you're already on the board.
+**v1.3.7:** 🏆 **Leaderboard win prompt** — after a win the game asks if you want to save your score to the leaderboard; Yes lets you fill in your username (prefilled if you have one), saves it and puts you on the board; No thanks and nothing is published. Asked every win, even if you're already on the board. Leaderboard medals: 👑 1st, 🥈 2nd, 🥉 3rd, 🏆 for the rest.
 **v1.3.6:** 📧 Support & Suggest forms also send a backup copy to the PopMash backup folder.
 **v1.3.5:** 🔊 **Narrator learns How to Play + Rules** — tapping Narrate on the welcome now speaks How to Play, Rules and Good to Know in full (not just the slide on screen); flipping slides no longer stops it, a stuck/silent utterance is skipped after ~8s so narration keeps going, and poor network voices fall back to the device default voice.
 
