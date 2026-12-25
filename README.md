@@ -1,6 +1,8 @@
 # Kernal Krossword
 
 
+**v1.3.4:** 🩹 **Freeze fix** — the 🔊 Sound toggle repainted its label on every page change, which retriggered itself forever and could freeze the game blank on open. It now only touches the page when the label actually changes.
+
 **v1.3.3:** 🔊 Narrate fixed on phones (Android Chrome was cancelling the speech before it started) + 🔊 Sound: ON/OFF master switch on the main window — music and effects at a comfortable volume, remembered; Narrate still speaks when tapped.
 **v1.3.1:** ❤️ Donate button at the bottom — popmashgames@gmail.com, with a thank-you message: it helps keep these games free and supports local families in the developer's area.
 **v1.3.0:** 💬 Support & Feedback + 💡 Suggest a Game popups fixed — real buttons (not mail links), direct tap handling, centred form that always shows; Send auto-emails popmashgames@gmail.com with thank-you.
