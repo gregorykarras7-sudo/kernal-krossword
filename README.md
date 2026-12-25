@@ -13,7 +13,7 @@ crossing letters consistent, every entry a real clued word, no duplicate
 answers within a grid.
 
 - Live: https://kernalkrossword.pages.dev/
-- Version: v1.2.8 (footer stamp + sw.js cache `kernalkrossword-v1.2.8`; bump both together)
+- Version: v1.2.9 (footer stamp + sw.js cache `kernalkrossword-v1.2.8`; bump both together)
 - Single-file game in `index.html` (puzzle set embedded), plus `manifest.json`,
   `sw.js`, SVG icons and `og-card.svg`.
 - Hosting: GitHub repo `kernal-krossword` + Cloudflare Pages project
