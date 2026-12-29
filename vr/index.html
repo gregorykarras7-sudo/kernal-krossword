@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kernal Krossword VR</title>
+<meta name="description" content="Play Kernal Krossword in immersive VR — a PopMash game. Point, trigger, play.">
+<link rel="icon" href="../icon-192.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#070826;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+canvas{display:block}
+#ui{position:fixed;inset:auto 0 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;background:linear-gradient(transparent,rgba(4,4,24,.92) 35%);z-index:5;text-align:center}
+h1{margin:0;font-size:26px}h1 span{color:#ffd23c}
+#status{font-size:15px;color:#cbd5e1;min-height:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button,a.btn{border:2px solid #ffd23c;background:#141432;color:#fff;font-weight:800;font-size:16px;padding:12px 22px;border-radius:999px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45}
+.small{font-size:12px;color:#94a3b8}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="ui">
+<h1>🌽 Kernal Krossword <span>VR</span></h1>
+<div id="status">Loading…</div>
+<div class="row">
+<button id="enter" disabled>🥽 Enter VR</button>
+<button id="new">↻ New game</button>
+<a class="btn" href="../">← Kernal Krossword</a>
+<a class="btn" href="https://popmash.pages.dev/vr/">🍿 PopMash VR</a>
+</div>
+<div class="small">Quest: Enter VR, point at a square, trigger, then point at letters on the keyboard. No headset? Drag to look, tap squares and letters.</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+const ACCENT='#ffd23c';
+const statusEl=document.getElementById('status');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.xr.enabled=true;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x070826);scene.fog=new THREE.Fog(0x070826,7,22);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,100);
+const rig=new THREE.Group();rig.position.set(0,1.55,.55);rig.add(camera);scene.add(rig);
+scene.add(new THREE.HemisphereLight(0xffffff,0x223355,1.8));
+const glow=new THREE.PointLight(new THREE.Color(ACCENT),26,18);glow.position.set(0,3.2,-1.5);scene.add(glow);
+const glow2=new THREE.PointLight(0xfacc15,14,14);glow2.position.set(-2.4,2.2,-2);scene.add(glow2);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandardMaterial({color:0x0d1533,roughness:.4,metalness:.2}));
+floor.rotation.x=-Math.PI/2;scene.add(floor);
+const gridH=new THREE.PolarGridHelper(8,16,8,64,0x0ea5a4,0x334155);gridH.position.y=.01;scene.add(gridH);
+const wall=new THREE.Mesh(new THREE.CylinderGeometry(8,8,5,48,1,true),new THREE.MeshStandardMaterial({color:0x0a1030,side:THREE.BackSide}));
+wall.position.y=2.5;scene.add(wall);
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;
+ const pil=new THREE.Mesh(new THREE.BoxGeometry(.09,3.4,.09),new THREE.MeshBasicMaterial({color:i%2?0xfacc15:new THREE.Color(ACCENT)}));
+ pil.position.set(Math.sin(a)*5.6,1.7,-Math.cos(a)*5.6);scene.add(pil);}
+function textPanel(text,w,h,fg){const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);
+ const x=c.getContext('2d');x.fillStyle=fg;x.font='900 '+(c.height*.52)+'px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(text,c.width/2,c.height/2);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));}
+const sign=textPanel('🌽 KERNAL KROSSWORD VR',4.4,.66,ACCENT);sign.position.set(0,3.1,-4.6);scene.add(sign);
+const statusCanvas=document.createElement('canvas');statusCanvas.width=1400;statusCanvas.height=150;
+const statusTex=new THREE.CanvasTexture(statusCanvas);statusTex.colorSpace=THREE.SRGBColorSpace;
+const statusPanel=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.225),new THREE.MeshBasicMaterial({map:statusTex,transparent:true}));
+statusPanel.position.set(0,2.42,-1.75);scene.add(statusPanel);
+function setStatus(s){statusEl.textContent=s;const x=statusCanvas.getContext('2d');
+ x.clearRect(0,0,1400,150);x.fillStyle='rgba(6,20,32,.9)';x.beginPath();
+ if(x.roundRect)x.roundRect(6,6,1388,138,36);else x.rect(6,6,1388,138);x.fill();
+ x.strokeStyle=ACCENT;x.lineWidth=6;x.stroke();x.fillStyle='#ecfdf5';
+ let fs=54;x.font='800 '+fs+'px system-ui';
+ while(x.measureText(s).width>1320&&fs>26){fs-=4;x.font='800 '+fs+'px system-ui';}
+ x.textAlign='center';x.textBaseline='middle';x.fillText(s,700,78);statusTex.needsUpdate=true;}
+const panel=new THREE.Group();panel.position.set(0,0,-1.75);scene.add(panel);
+const boardBack=new THREE.Mesh(new THREE.BoxGeometry(2.3,1.74,.05),new THREE.MeshStandardMaterial({color:0x111133,roughness:.4,metalness:.3}));
+boardBack.position.set(0,1.5,-.05);panel.add(boardBack);
+const interactives=[];
+function makeTile(w,h,x,y,action){
+ const g=new THREE.Group();g.position.set(x,y,0);
+ const c=document.createElement('canvas');c.width=256;c.height=Math.max(64,Math.round(256*h/w));
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ m.userData.tile=g;g.add(m);panel.add(g);interactives.push(m);
+ const tile={group:g,mesh:m,canvas:c,tex:tex,w:w,h:h,action:action,
+  draw:function(text,bg,fg,border,sub){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+   ctx.fillStyle=bg;ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect(3,3,c.width-6,c.height-6,26);else ctx.rect(3,3,c.width-6,c.height-6);
+   ctx.fill();ctx.strokeStyle=border||ACCENT;ctx.lineWidth=7;ctx.stroke();
+   ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
+   let fs=Math.min(c.height*.62,c.width*.8);ctx.font='900 '+fs+'px system-ui';
+   while(text&&ctx.measureText(text).width>c.width-26&&fs>18){fs-=6;ctx.font='900 '+fs+'px system-ui';}
+   if(text)ctx.fillText(text,c.width/2,sub?c.height*.42:c.height/2+2);
+   if(sub){ctx.font='700 '+Math.round(c.height*.24)+'px system-ui';ctx.fillStyle=fg;ctx.fillText(sub,c.width/2,c.height*.78);}
+   tex.needsUpdate=true;}};
+ g.userData.tile=tile;return tile;}
+function makeLabel(w,h,x,y){const c=document.createElement('canvas');c.width=768;c.height=Math.round(768*h/w);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ m.position.set(x,y,0);panel.add(m);
+ return{canvas:c,tex:tex,draw:function(lines){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='rgba(10,16,44,.92)';ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(4,4,c.width-8,c.height-8,30);else ctx.rect(4,4,c.width-8,c.height-8);
+  ctx.fill();ctx.strokeStyle=ACCENT;ctx.lineWidth=5;ctx.stroke();
+  ctx.textAlign='left';ctx.textBaseline='top';
+  const lh=(c.height-36)/Math.max(lines.length,1);
+  lines.forEach(function(L,i){ctx.fillStyle=L[1]||'#e2e8f0';let fs=Math.min(40,lh*.72);
+   ctx.font=(L[2]?'900 ':'700 ')+fs+'px system-ui';
+   while(ctx.measureText(L[0]).width>c.width-44&&fs>15){fs-=2;ctx.font=(L[2]?'900 ':'700 ')+fs+'px system-ui';}
+   ctx.fillText(L[0],22,18+i*lh);});
+  tex.needsUpdate=true;}};}
+const raycaster=new THREE.Raycaster(),tempM=new THREE.Matrix4();
+let hovered=null;
+function setHover(tile){if(hovered===tile)return;
+ if(hovered)hovered.group.scale.set(1,1,1);
+ hovered=tile;if(hovered)hovered.group.scale.set(1.09,1.09,1);}
+function rayPick(ray,activate){raycaster.ray.copy(ray);
+ const hits=raycaster.intersectObjects(interactives,false);
+ const tile=hits.length?hits[0].object.userData.tile:null;
+ setHover(tile);
+ if(activate&&tile&&tile.action)tile.action();
+ return tile;}
+[0,1].forEach(function(i){const ctl=renderer.xr.getController(i);
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,0,-4)]),
+  new THREE.LineBasicMaterial({color:0xfacc15}));ctl.add(line);
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,10,8),new THREE.MeshBasicMaterial({color:0xfacc15}));
+ dot.position.z=-.05;ctl.add(dot);ctl.userData.isCtl=true;
+ ctl.addEventListener('selectstart',function(){tempM.identity().extractRotation(ctl.matrixWorld);
+  rayPick(new THREE.Ray(new THREE.Vector3().setFromMatrixPosition(ctl.matrixWorld),
+   new THREE.Vector3(0,0,-1).applyMatrix4(tempM)),true);});
+ rig.add(ctl);});
+function ctlRay(ctl){tempM.identity().extractRotation(ctl.matrixWorld);
+ return new THREE.Ray(new THREE.Vector3().setFromMatrixPosition(ctl.matrixWorld),
+  new THREE.Vector3(0,0,-1).applyMatrix4(tempM));}
+let drag=null,moved=0,yaw=0,pitch=-.18;
+addEventListener('pointerdown',function(e){if(e.target.closest('#ui'))return;drag=[e.clientX,e.clientY];moved=0;});
+addEventListener('pointermove',function(e){
+ if(!renderer.xr.isPresenting&&!drag){const mouse=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
+  raycaster.setFromCamera(mouse,camera);rayPick(raycaster.ray,false);}
+ if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+ moved+=Math.abs(dx)+Math.abs(dy);yaw=Math.max(-.9,Math.min(.9,yaw-dx*.004));pitch=Math.max(-1,Math.min(.3,pitch-dy*.004));drag=[e.clientX,e.clientY];});
+addEventListener('pointerup',function(e){const wasDrag=moved>8;drag=null;
+ if(wasDrag||renderer.xr.isPresenting||e.target.closest('#ui'))return;
+ const mouse=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
+ raycaster.setFromCamera(mouse,camera);rayPick(raycaster.ray,true);});
+const enterBtn=document.getElementById('enter');
+if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(function(ok){
+ enterBtn.disabled=!ok;
+ if(!ok)setStatus('Preview mode — drag to look, tap to play. On Quest, tap Enter VR.');
+}).catch(function(){});}
+else setStatus('Preview mode — drag to look, tap to play. On Quest, tap Enter VR.');
+enterBtn.onclick=async function(){try{const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});
+ await renderer.xr.setSession(s);document.getElementById('ui').style.display='none';
+ s.addEventListener('end',function(){document.getElementById('ui').style.display='flex';});}
+ catch(e){setStatus('VR could not start: '+e.message);}};
+addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+const PUZZLES=[
+ {rows:['HEART','EMBER','ABUSE','RESIN','TREND'],clues:['Organ that pumps blood','Glowing coal in a fire','Mistreat, misuse','Sticky tree sap','Fashion direction']},
+ {rows:['PARTS','ALARM','RADIO','TRICK','SMOKE'],clues:['Pieces of a whole','Wake-up bell','It plays music and news','Magic illusion','Cloud from burning material']},
+ {rows:['PEARL','EERIE','ARENA','RINGS','LEAST'],clues:['Oyster gem','Spooky and strange','Sports stadium','Circular bands; bells','Smallest amount possible']}];
+let pz=0,grid=[],sel=[0,0],dir='A',won=false;
+const CS=.155,cells=[];
+for(let r=0;r<5;r++){cells.push([]);
+ for(let c=0;c<5;c++){const rr=r,cc=c;
+  cells[r].push(makeTile(CS-.012,CS-.012,-.72+(c-2)*CS,1.86-(r)*CS,function(){tapCell(rr,cc);}));}}
+const clueLabel=makeLabel(1.02,.86,.52,1.62);
+const keys={};
+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].forEach(function(row,ri){
+ const kw=.115;row.split('').forEach(function(ch,i){
+  keys[ch]=makeTile(kw-.01,.105,(i-(row.length-1)/2)*kw,1.0-ri*.12,function(){typeLetter(ch);});});});
+const btnErase=makeTile(.34,.105,.72,.76,function(){typeLetter('');});
+const btnDir=makeTile(.34,.105,.32,.76,function(){dir=dir==='A'?'D':'A';draw();setStatus(dir==='A'?'Across: '+clueText():'Down: '+clueText());});
+const btnCheck=makeTile(.34,.105,-.08,.76,function(){check();});
+const btnNewP=makeTile(.34,.105,-.48,.76,function(){pz=(pz+1)%PUZZLES.length;newGame();});
+function clueText(){const n=dir==='A'?sel[0]:sel[1];return (n+1)+' '+(dir==='A'?'Across':'Down')+': '+PUZZLES[pz].clues[n];}
+function tapCell(r,c){if(won)return;
+ if(sel[0]===r&&sel[1]===c)dir=dir==='A'?'D':'A';
+ sel=[r,c];draw();setStatus(clueText());}
+function advance(step){let r=sel[0],c=sel[1];
+ if(dir==='A')c+=step;else r+=step;
+ if(r<0)r=0;if(r>4)r=4;if(c<0)c=0;if(c>4)c=4;sel=[r,c];}
+function typeLetter(ch){if(won)return;grid[sel[0]][sel[1]]=ch;
+ if(ch)advance(1);draw();
+ if(grid.flat().every(function(x){return x;}))check();
+ else setStatus(clueText());}
+function check(){let right=0,filled=0;
+ for(let r=0;r<5;r++)for(let c=0;c<5;c++){if(grid[r][c])filled++;
+  if(grid[r][c]===PUZZLES[pz].rows[r][c])right++;}
+ if(right===25){won=true;draw();setStatus('🎉 Solved! Tap Next puzzle for another.');}
+ else setStatus(right+' of 25 letters right'+(filled<25?' — keep going!':' — check the clues!'));}
+function draw(){
+ for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+  const isSel=r===sel[0]&&c===sel[1];
+  const inWord=dir==='A'?r===sel[0]:c===sel[1];
+  const correct=won||(grid[r][c]&&grid[r][c]===PUZZLES[pz].rows[r][c]&&checkedFlag);
+  cells[r][c].draw(grid[r][c]||'',isSel?'#facc15':(inWord?'#1e3a5f':'#f8fafc'),
+   isSel?'#111827':'#0f172a',isSel?'#fff':ACCENT,
+   (c===0||r===0)?String((r===0?c:r)+1):'');}
+ const lines=[['Clues — across = down',ACCENT,1]];
+ PUZZLES[pz].clues.forEach(function(cl,i){
+  const active=(dir==='A'?sel[0]:sel[1])===i;
+  lines.push([(i+1)+'. '+cl,active?'#facc15':'#e2e8f0',active?1:0]);});
+ lines.push(['Tap a square twice to switch', '#94a3b8',0]);
+ lines.push(['across / down.','#94a3b8',0]);
+ clueLabel.draw(lines);
+ Object.keys(keys).forEach(function(ch){keys[ch].draw(ch,'#17172a','#fff',ACCENT);});
+ btnErase.draw('⌫ Erase','#3b1230','#fff','#f472b6');
+ btnDir.draw(dir==='A'?'➡ Across':'⬇ Down','#123524','#fff','#34d399');
+ btnCheck.draw('✓ Check','#123524','#fff','#34d399');
+ btnNewP.draw('↻ Next puzzle','#2a2103','#fff','#facc15');}
+let checkedFlag=false;
+const _check=check;check=function(){checkedFlag=true;draw();_check();};
+function newGame(){grid=Array.from({length:5},function(){return Array(5).fill('');});
+ sel=[0,0];dir='A';won=false;checkedFlag=false;draw();
+ setStatus('Puzzle '+(pz+1)+' of '+PUZZLES.length+' — '+clueText());}
+
+document.getElementById('new').onclick=function(){newGame();};
+newGame();
+renderer.setAnimationLoop(function(){
+ if(!renderer.xr.isPresenting){camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;}
+ else{let found=null;
+  for(const ctl of rig.children){if(!ctl.userData.isCtl)continue;
+   raycaster.ray.copy(ctlRay(ctl));
+   const hits=raycaster.intersectObjects(interactives,false);
+   if(hits.length){found=hits[0].object.userData.tile;break;}}
+  setHover(found);}
+ sign.position.y=3.1+Math.sin(performance.now()*.001)*.05;
+ if(window.__tick)window.__tick();
+ renderer.render(scene,camera);});
+</script></body></html>
