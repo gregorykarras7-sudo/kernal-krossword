@@ -18,7 +18,7 @@ button:disabled{opacity:.45}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
 <div id="ui">
-<h1>🌽 Kernal Krossword <span>VR</span></h1><div class="small">v1.4.7</div>
+<h1>🌽 Kernal Krossword <span>VR</span></h1><div class="small">v1.4.8</div>
 <div id="status">Loading…</div>
 <div class="row">
 <button id="enter" disabled>🥽 Enter VR</button>
@@ -54,7 +54,29 @@ function textPanel(text,w,h,fg){const c=document.createElement('canvas');c.width
  const x=c.getContext('2d');x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';__drawWrapped(x,text,c.width/2,c.height/2,c.width-36,c.height-10,'900',c.height*.52);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true}));}
-const sign=textPanel('🌽 KERNAL KROSSWORD VR',4.4,.66,ACCENT);sign.position.set(0,3.1,-4.6);scene.add(sign);
+/* Prominent PopMash thumbnail banner: behind/above the play board, never in interactives (non-blocking) */
+const gameBanner=(()=>{const c=document.createElement('canvas');c.width=2048;c.height=640;const x=c.getContext('2d');
+ const rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);};
+ const grad=x.createLinearGradient(0,0,2048,640);grad.addColorStop(0,'#111144');grad.addColorStop(.55,'#1e1b4b');grad.addColorStop(1,'#0b3b4d');
+ rr(14,14,2020,612,64);x.fillStyle=grad;x.fill();x.lineWidth=14;x.strokeStyle=ACCENT;x.stroke();
+ rr(38,38,1972,564,48);x.lineWidth=4;x.strokeStyle='rgba(255,255,255,.55)';x.stroke();
+ /* drawn game thumbnail (left) */
+ const x0=78,y0=78,S=484;x.save();rr(x0-14,y0-14,S+28,S+28,36);x.fillStyle='rgba(0,0,0,.45)';x.fill();x.lineWidth=8;x.strokeStyle=ACCENT;x.stroke();
+ x.textAlign='center';x.textBaseline='middle';
+ const rows=['PARTS','ALARM','RADIO','TRICK','SMOKE'];const cell=S/5;
+   for(let r=0;r<5;r++)for(let q=0;q<5;q++){x.fillStyle=(r+q)%3?'#fff7d6':'#bbf7d0';rr(x0+q*cell+4,y0+r*cell+4,cell-8,cell-8,14);x.fill();x.fillStyle='#14532d';x.font='900 '+(cell*.58)+'px system-ui,sans-serif';x.fillText(rows[r][q],x0+q*cell+cell/2,y0+r*cell+cell/2+2);}
+ x.restore();
+ /* exact title + PopMash (right) */
+ x.textAlign='left';x.textBaseline='middle';
+ x.fillStyle='#ffd23c';x.font='900 74px system-ui,sans-serif';x.fillText('🍿 PopMash',650,138);
+ let fs=190;x.fillStyle='#ffffff';x.shadowColor=ACCENT;x.shadowBlur=26;
+ do{x.font='900 '+fs+'px system-ui,sans-serif';fs-=8;}while(x.measureText('Kernal Krossword').width>1330&&fs>60);
+ x.fillText('Kernal Krossword',642,322);x.shadowBlur=0;
+ x.fillStyle=ACCENT;x.font='800 66px system-ui,sans-serif';x.fillText('🌽  VR',650,462);
+ x.fillStyle='#e2e8f0';x.font='700 52px system-ui,sans-serif';x.fillText('Fill the grid — across & down!',650,548);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(5.6,1.75),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+ mesh.position.set(0,3.58,-4.25);mesh.name='gameBanner';scene.add(mesh);return mesh;})();
 const statusCanvas=document.createElement('canvas');statusCanvas.width=1400;statusCanvas.height=264;
 const statusTex=new THREE.CanvasTexture(statusCanvas);statusTex.colorSpace=THREE.SRGBColorSpace;
 const statusPanel=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.4),new THREE.MeshBasicMaterial({map:statusTex,transparent:true}));
@@ -259,7 +281,7 @@ renderer.setAnimationLoop(function(){
    const hits=raycaster.intersectObjects(interactives,false);
    if(hits.length){found=hits[0].object.userData.tile;break;}}
   setHover(found);}
- sign.position.y=3.1+Math.sin(performance.now()*.001)*.05;
+ gameBanner.position.y=3.58+Math.sin(performance.now()*.001)*.05;
  if(window.__tick)window.__tick();
  renderer.render(scene,camera);});
 
