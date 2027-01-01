@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kernalkrossword.pages.dev/sitemap.xml
